@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>장명서 — 정가 음악가</title>
-<meta name="description" content="정가 음악가 장명서. 국가무형유산 가곡 이수자. 대표곡, 음반, 공연, 영상과 섭외 문의.">
+<title>장명서 — 정가 가객</title>
+<meta name="description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta name="theme-color" content="#fdfdfc">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="장명서 — 정가 음악가">
-<meta property="og:description" content="천 년의 역사를 지닌 한국의 전통 성악, 정가를 현대적인 감각으로 풀어내는 정가 음악가.">
+<meta property="og:title" content="장명서 — 정가 가객">
+<meta property="og:description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta property="og:image" content="https://jang-myeongseo.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="장명서 — 정가 음악가">
+<meta property="og:image:alt" content="장명서 — 정가 가객">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="장명서 — 정가 음악가">
-<meta name="twitter:description" content="정가 음악가 장명서. 국가무형유산 가곡 이수자. 대표곡, 음반, 공연, 영상과 섭외 문의.">
+<meta name="twitter:title" content="장명서 — 정가 가객">
+<meta name="twitter:description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta name="twitter:image" content="https://jang-myeongseo.github.io/og-image.jpg">
-<meta name="twitter:image:alt" content="장명서 — 정가 음악가">
+<meta name="twitter:image:alt" content="장명서 — 정가 가객">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
@@ -77,7 +77,7 @@ ul,ol{list-style:none}
 .hero-bg{position:absolute;top:0;right:0;bottom:0;width:min(58vw,780px);z-index:0;display:block;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;filter:brightness(1.02) contrast(1.03);-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(253,253,252,.98) 0%,rgba(253,253,252,.78) 40%,rgba(253,253,252,.08) 70%,rgba(253,253,252,.45) 100%),linear-gradient(180deg,rgba(253,253,252,.12) 0%,rgba(253,253,252,0) 30%,rgba(253,253,252,.98) 98%);pointer-events:none}
-@media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 16px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:5/6;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
+@media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 16px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:none;max-height:860px;max-height:min(100svh,860px);height:auto;aspect-ratio:5/6;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
 .hero-inner{position:relative;z-index:1;width:100%}
 .hero-eyebrow{margin:0 0 26px;font-size:13.5px;font-weight:500;letter-spacing:.045em;color:var(--ink)}
 .hero-name{font-weight:400;max-width:calc(100vw - min(58vw,780px) - max(0px,(100vw - var(--max)) / 2) - var(--pad) - 24px)}
@@ -165,18 +165,17 @@ ul,ol{list-style:none}
 
 /* contact */
 .sec-contact{background:#f8f7f4}
-.contact-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,5vw,88px);align-items:start}
-.contact-lead{max-width:22em;font-size:clamp(18px,1.6vw,23px);line-height:1.72;font-weight:300;color:var(--ink);letter-spacing:-.015em}
-.contact-info{display:flex;flex-direction:column;align-items:flex-start}
-.contact-mail{font-family:var(--mono);font-size:clamp(19px,2.1vw,29px);letter-spacing:-.015em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:8px;transition:border-color .2s ease}
-.contact-mail:hover{border-color:var(--ink)}
-.contact-dm{margin-top:18px;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.contact-dm:hover{color:var(--ink);text-decoration-color:var(--ink)}
-.contact-channels{margin-top:34px;width:100%;border-top:1px solid var(--line)}
-.contact-channels li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
-.contact-channels span{font-size:13px;color:var(--ink);letter-spacing:.02em}
-.contact-channels a{font-size:14.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.contact-channels a:hover{text-decoration-color:var(--ink)}
+.contact-info{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.contact-list{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:clamp(0px,.3vw,4px)}
+.contact-list li{display:flex;align-items:center;gap:clamp(12px,1.3vw,18px);margin:0;padding:clamp(8px,.9vw,12px) 0;border:0}
+.contact-ico{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;color:#111111}
+.contact-ico svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-list li.contact-mail-row{padding-bottom:clamp(12px,1.3vw,20px)}
+.contact-mail{font-family:var(--mono);font-size:clamp(19px,2.1vw,29px);letter-spacing:-.015em;line-height:1.25;color:var(--ink);text-decoration:none;transition:opacity .15s ease}
+.contact-mail:hover{opacity:.68}
+.contact-name{font-size:13px;font-weight:500;letter-spacing:.03em;color:var(--ink);white-space:nowrap}
+.contact-link{margin-left:auto;font-size:15px;letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:opacity .15s ease}
+.contact-link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* footer */
 .site-foot{border-top:1px solid var(--line-soft);padding:26px 0 38px;background:#f8f7f4}
@@ -237,6 +236,9 @@ ul,ol{list-style:none}
 .top-ctl .lang-menu{top:calc(100% + 8px);left:0;right:auto;min-width:176px}
 .chip-btn{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;flex:none;width:42px;padding:0;text-decoration:none}
 .chip-btn svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sound-btn .snd-on{display:none}
+.sound-btn[data-state="playing"] .snd-on{display:block}
+.sound-btn[data-state="playing"] .snd-off{display:none}
 body.menu-open{overflow:hidden}
 
 /* right slide-in drawer */
@@ -380,6 +382,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
             <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><span class="lang-name">Français</span><span class="lang-abbr" aria-hidden="true">FR</span></button></li>
           </ul>
         </div>
+  <button type="button" class="chip-btn sound-btn" id="sound-btn" data-state="off" aria-pressed="false" aria-label="사운드 켜기/끄기" data-en-aria="Sound On/Off" data-zh-aria="開啟・關閉聲音" data-ja-aria="サウンド ON/OFF" data-fr-aria="Activer/couper le son" title="사운드 켜기/끄기" data-en-title="Sound On/Off" data-zh-title="開啟・關閉聲音" data-ja-title="サウンド ON/OFF" data-fr-title="Activer/couper le son">
+    <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>
+    <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/></svg>
+  </button>
 </div>
 <div class="top-ctl top-ctl-right">
   <a class="chip-btn" id="contact-btn" href="#contact" aria-label="문의" data-en-aria="Contact" data-zh-aria="聯絡" data-ja-aria="お問い合わせ" data-fr-aria="Contact" title="문의" data-en-title="Contact" data-zh-title="聯絡" data-ja-title="お問い合わせ" data-fr-title="Contact">
@@ -389,6 +395,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
 </div>
+<audio id="sound-preview" src="preview.mp3" preload="none"></audio>
 
 <div class="scrim" id="drawer-scrim" aria-hidden="true"></div>
 <aside class="drawer" id="menu-drawer" aria-hidden="true" aria-label="메뉴" data-en-aria="Menu" data-zh-aria="選單" data-ja-aria="メニュー" data-fr-aria="Menu">
@@ -588,11 +595,11 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       <h2 id="contact-h" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</h2>
     </div>
     <div class="contact-info">
-      <a class="contact-mail" href="mailto:msg131106@gmail.com">msg131106@gmail.com</a>
-      <ul class="contact-channels" style="margin-top:20px">
-        <li><span>Instagram</span><a href="https://www.instagram.com/aka__ms/" target="_blank" rel="noopener noreferrer">@aka__ms</a></li>
-        <li><span>YouTube</span><a href="https://www.youtube.com/@MyeongSeoJang" target="_blank" rel="noopener noreferrer">@MyeongSeoJang</a></li>
-        <li><span>Melon</span><a href="https://www.melon.com/artist/timeline.htm?artistId=2641458" target="_blank" rel="noopener noreferrer" data-en="Artist page" data-zh="藝人頁面" data-ja="アーティストページ" data-fr="Page artiste">아티스트 페이지</a></li>
+      <ul class="contact-list">
+        <li class="contact-mail-row"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></span><a class="contact-mail" href="mailto:msg131106@gmail.com">msg131106@gmail.com</a></li>
+        <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span><span class="contact-name">Instagram</span><a class="contact-link" href="https://www.instagram.com/aka__ms/" target="_blank" rel="noopener noreferrer">@aka__ms</a></li>
+        <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8-5-2.8z"/></svg></span><span class="contact-name">YouTube</span><a class="contact-link" href="https://www.youtube.com/@MyeongSeoJang" target="_blank" rel="noopener noreferrer">@MyeongSeoJang</a></li>
+        <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path d="M9 17.5V6.5l10-2v11"/></svg></span><span class="contact-name">Melon</span><a class="contact-link" href="https://www.melon.com/artist/timeline.htm?artistId=2641458" target="_blank" rel="noopener noreferrer" data-en="Artist page" data-zh="藝人頁面" data-ja="アーティストページ" data-fr="Page artiste">아티스트 페이지</a></li>
       </ul>
     </div>
   </div>
@@ -645,14 +652,55 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       try { history.replaceState(null, '', '#contact'); } catch (e) {}
     });
   }
+  // sound preview chip: off on load -> click plays preview.mp3 -> click pauses (resume where it stopped)
+  // -> ended resets currentTime to 0 -> tab hidden or a YouTube/Melon link click pauses any playback.
+  var soundBtn = document.getElementById('sound-btn');
+  var soundAudio = document.getElementById('sound-preview');
+  function setSoundState(playing) {
+    if (!soundBtn) return;
+    soundBtn.setAttribute('data-state', playing ? 'playing' : 'off');
+    soundBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+  function pauseSound() {
+    if (soundAudio && !soundAudio.paused) soundAudio.pause();
+  }
+  if (soundBtn && soundAudio) {
+    soundBtn.addEventListener('click', function () {
+      if (soundAudio.paused) {
+        var pr = soundAudio.play();
+        if (pr && typeof pr.catch === 'function') {
+          pr.catch(function () { setSoundState(false); });
+        }
+      } else {
+        soundAudio.pause();
+      }
+    });
+    soundAudio.addEventListener('play', function () { setSoundState(true); });
+    soundAudio.addEventListener('pause', function () { setSoundState(false); });
+    soundAudio.addEventListener('ended', function () {
+      // after 'ended' the element's paused flag is still false, so pause() first: otherwise
+      // rewinding currentTime to 0 would immediately start playback again.
+      soundAudio.pause();
+      try { soundAudio.currentTime = 0; } catch (e) {}
+      setSoundState(false);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseSound();
+    });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var link = t && t.closest ? t.closest('a[href*="youtube.com"], a[href*="melon.com"]') : null;
+      if (link) pauseSound();
+    }, true);
+  }
   var META = {
     ko: {
       htmlLang: 'ko',
       code: 'KR',
-      title: '장명서 — 정가 음악가',
-      desc: '정가 음악가 장명서. 국가무형유산 가곡 이수자. 대표곡, 음반, 공연, 영상과 섭외 문의.',
-      ogTitle: '장명서 — 정가 음악가',
-      ogDesc: '천 년의 역사를 지닌 한국의 전통 성악, 정가를 현대적인 감각으로 풀어내는 정가 음악가.',
+      title: '장명서 — 정가 가객',
+      desc: '천 년의 한국 성악을 노래하는 오늘의 목소리',
+      ogTitle: '장명서 — 정가 가객',
+      ogDesc: '천 년의 한국 성악을 노래하는 오늘의 목소리',
       ogLocale: 'ko_KR',
       langLabel: '언어 선택: 한국어'
     },
@@ -660,9 +708,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       htmlLang: 'en',
       code: 'EN',
       title: 'Jang Myeongseo — Korean Jeongga Artist',
-      desc: 'Jang Myeongseo, Korean jeongga vocalist and holder of National Intangible Cultural Heritage gagok. Signature tracks, albums, performances, videos and booking contact.',
+      desc: "A voice of today, singing Korea's thousand-year vocal tradition",
       ogTitle: 'Jang Myeongseo — Korean Jeongga Artist',
-      ogDesc: 'A voice of today, singing Korea\u2019s thousand-year vocal tradition \u2014 jeongga, Korea\u2019s classical vocal art.',
+      ogDesc: "A voice of today, singing Korea's thousand-year vocal tradition",
       ogLocale: 'en_US',
       langLabel: 'Language: English'
     },
@@ -670,9 +718,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       htmlLang: 'zh-Hant',
       code: '繁',
       title: '張名舒 — 正歌音樂家',
-      desc: '正歌音樂家 張名舒。國家無形遺產 歌曲 履修者。代表作、唱片、演出、影片與合作洽詢。',
+      desc: '以今日之聲，唱出韓國千年的聲樂傳統',
       ogTitle: '張名舒 — 正歌音樂家',
-      ogDesc: '以當代感性傳唱韓國千年傳統聲樂「正歌」的音樂家。',
+      ogDesc: '以今日之聲，唱出韓國千年的聲樂傳統',
       ogLocale: 'zh_TW',
       langLabel: '語言：繁體中文'
     },
@@ -680,9 +728,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       htmlLang: 'ja',
       code: '日',
       title: 'チャン・ミョンソ — 正歌音楽家',
-      desc: '正歌音楽家チャン・ミョンソ。国家無形遺産 歌曲 履修者。代表曲、アルバム、公演、映像、お問い合わせ。',
+      desc: '千年の歴史を誇る韓国の伝統声楽を、今の声で歌う',
       ogTitle: 'チャン・ミョンソ — 正歌音楽家',
-      ogDesc: '千年の歴史を持つ韓国の伝統声楽「正歌」を、現代の感性で届ける音楽家。',
+      ogDesc: '千年の歴史を誇る韓国の伝統声楽を、今の声で歌う',
       ogLocale: 'ja_JP',
       langLabel: '言語：日本語'
     },
@@ -690,9 +738,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       htmlLang: 'fr',
       code: 'FR',
       title: 'Jang Myeongseo — artiste de jeongga',
-      desc: 'Jang Myeongseo, chanteuse de jeongga et titulaire de gagok au patrimoine culturel immatériel national de la Corée. Titres phares, albums, concerts, vidéos et contact.',
+      desc: 'Une voix d’aujourd’hui pour chanter la tradition vocale millénaire de la Corée',
       ogTitle: 'Jang Myeongseo — artiste de jeongga',
-      ogDesc: 'Une voix d\u2019aujourd\u2019hui pour chanter la tradition vocale millénaire de la Corée \u2014 le jeongga, l\u2019art vocal classique coréen.',
+      ogDesc: 'Une voix d’aujourd’hui pour chanter la tradition vocale millénaire de la Corée',
       ogLocale: 'fr_FR',
       langLabel: 'Langue : français'
     }
