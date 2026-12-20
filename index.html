@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>장명서 — 정가 가객</title>
+<title>장명서 Jang Myeongseo</title>
 <meta name="description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta name="theme-color" content="#fdfdfc">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="장명서 — 정가 가객">
+<meta property="og:title" content="장명서 Jang Myeongseo">
 <meta property="og:description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta property="og:image" content="https://jang-myeongseo.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="장명서 — 정가 가객">
+<meta property="og:image:alt" content="장명서 Jang Myeongseo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="장명서 — 정가 가객">
+<meta name="twitter:title" content="장명서 Jang Myeongseo">
 <meta name="twitter:description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta name="twitter:image" content="https://jang-myeongseo.github.io/og-image.jpg">
-<meta name="twitter:image:alt" content="장명서 — 정가 가객">
+<meta name="twitter:image:alt" content="장명서 Jang Myeongseo">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
@@ -246,11 +246,11 @@ body.menu-open{overflow:hidden}
 body.menu-open .scrim{opacity:1;visibility:visible;transition:opacity .35s ease}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(460px,90vw);display:flex;flex-direction:column;padding:26px clamp(36px,5vw,54px) 44px;background:var(--bg);border-left:1px solid var(--line-soft);overflow-y:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s}
 body.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.drawer-cap{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.3em;line-height:1}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.drawer-cap{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.02em;line-height:1.2}
 .drawer-close{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
 .drawer-close:hover{border-color:var(--ink)}
-.drawer-nav{display:flex;flex-direction:column;margin-top:clamp(34px,6vh,64px)}
+.drawer-nav{display:flex;flex-direction:column;margin-top:clamp(18px,3.6vh,42px)}
 .drawer-nav a{display:block;padding:24px 0;text-decoration:none;color:var(--ink);font-size:clamp(19px,1.15vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.3;transition:color .15s ease}
 .drawer-nav a:hover,.drawer-nav a:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 html[lang="zh-Hant"] .drawer-nav a,html[lang="ja"] .drawer-nav a{letter-spacing:.01em}
@@ -325,6 +325,20 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   .chip-btn{width:36px}
   .chip-btn svg{width:16px;height:16px}
 }
+
+/* scroll progress bar (top 1.5px, PC + mobile) + right-edge section navigator (PC only) — 2026-12-21 */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:1.5px;background:#111111;z-index:60;transform:scaleX(0);transform-origin:0 50%;pointer-events:none;will-change:transform}
+.scroll-nav{display:none}
+@media (min-width:1101px){
+  .scroll-nav{display:flex;flex-direction:column;align-items:flex-end;gap:14px;position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:55;margin:0;padding:0}
+  .scroll-nav .sn-item{position:relative;display:flex;align-items:center;justify-content:flex-end;width:24px;height:20px;margin:0;padding:0;text-decoration:none;color:var(--ink);cursor:pointer}
+  .scroll-nav .sn-tick{display:block;flex:none;width:12px;height:1px;background:rgba(17,17,17,.28);transition:width .3s cubic-bezier(.22,.61,.36,1),background-color .3s ease}
+  .scroll-nav .sn-item:hover .sn-tick,.scroll-nav .sn-item:focus-visible .sn-tick{background:#111111}
+  .scroll-nav .sn-item.is-active .sn-tick{width:24px;background:#111111}
+  .scroll-nav .sn-label{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;line-height:1;color:#111111;transition:opacity .25s ease,transform .25s ease}
+  .scroll-nav .sn-item:hover .sn-label,.scroll-nav .sn-item:focus-visible .sn-label{opacity:1;transform:translate(0,-50%)}
+  .scroll-nav .sn-item:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+}
 </style>
 <link rel="canonical" href="https://jang-myeongseo.github.io/">
 <link rel="alternate" hreflang="ko" href="https://jang-myeongseo.github.io/">
@@ -344,7 +358,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   "url": "https://jang-myeongseo.github.io/",
   "birthDate": "1994-09-09",
   "birthPlace": { "@type": "Place", "name": "익산시, 대한민국" },
-  "jobTitle": "정가 음악가",
+  "jobTitle": "정가 가객",
   "alumniOf": ["국립국악고등학교", "서울대학교 음악대학 국악과"],
   "award": [
     "제19회 전국정가경창대회 일반부 대상",
@@ -412,6 +426,16 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   </nav>
 </aside>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<nav class="scroll-nav" id="scroll-nav" aria-label="섹션" data-en-aria="Sections" data-zh-aria="區段" data-ja-aria="セクション" data-fr-aria="Sections">
+  <a class="sn-item is-active" href="#top" data-sn="top" aria-current="location"><span class="sn-label" data-en="Top" data-zh="頂端" data-ja="トップ" data-fr="Haut">처음</span><span class="sn-tick" aria-hidden="true"></span></a>
+  <a class="sn-item" href="#about" data-sn="about"><span class="sn-label" data-en="About" data-zh="簡介" data-ja="紹介" data-fr="Bio">소개</span><span class="sn-tick" aria-hidden="true"></span></a>
+  <a class="sn-item" href="#music" data-sn="music"><span class="sn-label" data-en="Music" data-zh="音樂" data-ja="音楽" data-fr="Musique">음악</span><span class="sn-tick" aria-hidden="true"></span></a>
+  <a class="sn-item" href="#video" data-sn="video"><span class="sn-label" data-en="Videos" data-zh="影片" data-ja="映像" data-fr="Vidéos">영상</span><span class="sn-tick" aria-hidden="true"></span></a>
+  <a class="sn-item" href="#live" data-sn="live"><span class="sn-label" data-en="Live &amp; Awards" data-zh="演出·獲獎" data-ja="公演・受賞" data-fr="Concerts &amp; prix">공연·수상</span><span class="sn-tick" aria-hidden="true"></span></a>
+  <a class="sn-item" href="#contact" data-sn="contact"><span class="sn-label" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</span><span class="sn-tick" aria-hidden="true"></span></a>
+</nav>
+
 <main>
 <section class="hero" aria-label="장명서" data-en-aria="Jang Myeongseo" data-zh-aria="張名舒" data-ja-aria="チャン・ミョンソ" data-fr-aria="Jang Myeongseo">
   <picture class="hero-bg">
@@ -435,8 +459,8 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       <aside class="about-aside">
         <dl class="facts" style="margin-top:0">
           <div><dt data-en="Heritage" data-zh="履修" data-ja="履修" data-fr="Patrimoine">이수</dt><dd data-en="National Intangible Cultural Heritage Gagok Holder (Isuja)" data-zh="國家無形遺產 歌曲 履修者" data-ja="国家無形遺産 歌曲 履修者" data-fr="Titulaire (isuja) du gagok, patrimoine culturel immatériel national de la Corée">국가무형유산 가곡 이수자</dd></div>
-          <div><dt data-en="Education" data-zh="學歷" data-ja="学歴" data-fr="Formation">학력</dt><dd data-en="National Gugak High School · College of Music, Seoul National University — Korean Music" data-zh="國立國樂高中 · 首爾大學 音樂學院 國樂系" data-ja="国立国楽高等学校 · ソウル大学校 音楽大学 国楽科" data-fr="Lycée national de gugak · Faculté de musique de l’Université nationale de Séoul, département de musique coréenne">국립국악고등학교 · 서울대학교 음악대학 국악과</dd></div>
-          <div><dt data-en="Awards" data-zh="獲獎" data-ja="受賞" data-fr="Prix">수상</dt><dd data-en="Grand Prize, National Jeongga Singing Competition (Minister of Culture, Sports and Tourism Award) · Grand Prize, Wolha National Jeongga Singing Competition" data-zh="全國正歌競唱大會 大獎（文化體育觀光部長官獎）· 月下全國正歌競唱大會 大獎" data-ja="全国正歌競唱大会 大賞（文化体育観光部長官賞）· 月下全国正歌競唱大会 大賞" data-fr="Grand prix du Concours national de chant jeongga (prix du ministre de la Culture, des Sports et du Tourisme) · Grand prix du Concours national de chant jeongga Wolha">전국정가경창대회 대상 (문체부 장관상) · 월하전국정가경창대회 대상</dd></div>
+          <div><dt data-en="Education" data-zh="學歷" data-ja="学歴" data-fr="Formation">학력</dt><dd><span data-en="Seoul National University, College of Music (B.A. in Korean Traditional Music)" data-zh="首爾大學 音樂學院 國樂系" data-ja="ソウル大学校 音楽大学 国楽科" data-fr="Faculté de musique de l’Université nationale de Séoul, département de musique coréenne">서울대학교 음악대학 국악과</span><br><span data-en="Gugak National High School" data-zh="國立國樂高中" data-ja="国立国楽高等学校" data-fr="Lycée national de gugak">국립국악고등학교</span></dd></div>
+          <div><dt data-en="Awards" data-zh="獲獎" data-ja="受賞" data-fr="Prix">수상</dt><dd><span data-en="Grand Prize, National Jeongga Singing Competition (Minister of Culture, Sports and Tourism Award)" data-zh="全國正歌競唱大會 大獎（文化體育觀光部長官獎）" data-ja="全国正歌競唱大会 大賞（文化体育観光部長官賞）" data-fr="Grand prix du Concours national de chant jeongga (prix du ministre de la Culture, des Sports et du Tourisme)">전국정가경창대회 대상 (문체부 장관상)</span><br><span data-en="Grand Prize, Wolha National Jeongga Singing Competition" data-zh="月下全國正歌競唱大會 大獎" data-ja="月下全国正歌競唱大会 大賞" data-fr="Grand prix du Concours national de chant jeongga Wolha">월하전국정가경창대회 대상</span></dd></div>
         </dl>
       </aside>
       <div class="about-body">
@@ -697,9 +721,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     ko: {
       htmlLang: 'ko',
       code: 'KR',
-      title: '장명서 — 정가 가객',
+      title: '장명서 Jang Myeongseo',
       desc: '천 년의 한국 성악을 노래하는 오늘의 목소리',
-      ogTitle: '장명서 — 정가 가객',
+      ogTitle: '장명서 Jang Myeongseo',
       ogDesc: '천 년의 한국 성악을 노래하는 오늘의 목소리',
       ogLocale: 'ko_KR',
       langLabel: '언어 선택: 한국어'
@@ -707,9 +731,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     en: {
       htmlLang: 'en',
       code: 'EN',
-      title: 'Jang Myeongseo — Korean Jeongga Artist',
+      title: 'Jang Myeongseo',
       desc: "A voice of today, singing Korea's thousand-year vocal tradition",
-      ogTitle: 'Jang Myeongseo — Korean Jeongga Artist',
+      ogTitle: 'Jang Myeongseo',
       ogDesc: "A voice of today, singing Korea's thousand-year vocal tradition",
       ogLocale: 'en_US',
       langLabel: 'Language: English'
@@ -717,9 +741,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     zh: {
       htmlLang: 'zh-Hant',
       code: '繁',
-      title: '張名舒 — 正歌音樂家',
+      title: '張名舒 Jang Myeongseo',
       desc: '以今日之聲，唱出韓國千年的聲樂傳統',
-      ogTitle: '張名舒 — 正歌音樂家',
+      ogTitle: '張名舒 Jang Myeongseo',
       ogDesc: '以今日之聲，唱出韓國千年的聲樂傳統',
       ogLocale: 'zh_TW',
       langLabel: '語言：繁體中文'
@@ -727,9 +751,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     ja: {
       htmlLang: 'ja',
       code: '日',
-      title: 'チャン・ミョンソ — 正歌音楽家',
+      title: 'チャン・ミョンソ Jang Myeongseo',
       desc: '千年の歴史を誇る韓国の伝統声楽を、今の声で歌う',
-      ogTitle: 'チャン・ミョンソ — 正歌音楽家',
+      ogTitle: 'チャン・ミョンソ Jang Myeongseo',
       ogDesc: '千年の歴史を誇る韓国の伝統声楽を、今の声で歌う',
       ogLocale: 'ja_JP',
       langLabel: '言語：日本語'
@@ -737,9 +761,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     fr: {
       htmlLang: 'fr',
       code: 'FR',
-      title: 'Jang Myeongseo — artiste de jeongga',
+      title: 'Jang Myeongseo',
       desc: 'Une voix d’aujourd’hui pour chanter la tradition vocale millénaire de la Corée',
-      ogTitle: 'Jang Myeongseo — artiste de jeongga',
+      ogTitle: 'Jang Myeongseo',
       ogDesc: 'Une voix d’aujourd’hui pour chanter la tradition vocale millénaire de la Corée',
       ogLocale: 'fr_FR',
       langLabel: 'Langue : français'
@@ -759,6 +783,8 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   var metaOgLocale = document.querySelector('meta[property="og:locale"]');
   var metaTwTitle = document.querySelector('meta[name="twitter:title"]');
   var metaTwDesc = document.querySelector('meta[name="twitter:description"]');
+  var metaOgImgAlt = document.querySelector('meta[property="og:image:alt"]');
+  var metaTwImgAlt = document.querySelector('meta[name="twitter:image:alt"]');
   var heroEnSpan = document.querySelector('.hero-name .en');
   var langBtn = document.getElementById('lang-btn');
   var langCode = langBtn ? langBtn.querySelector('.lang-code') : null;
@@ -793,6 +819,8 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     if (metaOgLocale) metaOgLocale.setAttribute('content', m.ogLocale);
     if (metaTwTitle) metaTwTitle.setAttribute('content', m.ogTitle);
     if (metaTwDesc) metaTwDesc.setAttribute('content', m.ogDesc);
+    if (metaOgImgAlt) metaOgImgAlt.setAttribute('content', m.ogTitle);
+    if (metaTwImgAlt) metaTwImgAlt.setAttribute('content', m.ogTitle);
     if (langCode) langCode.textContent = m.code;
     if (langBtn) langBtn.setAttribute('aria-label', m.langLabel);
     langItems.forEach(function (it) {
@@ -888,6 +916,74 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       }
     });
   }
+  // scroll progress bar (top 1.5px) + PC right-edge section navigator (2026-12-21)
+  var progressBar = document.getElementById('scroll-progress');
+  var snLinks = Array.prototype.slice.call(document.querySelectorAll('#scroll-nav .sn-item'));
+  var snSections = [
+    {id: 'top', el: null},
+    {id: 'about', el: document.getElementById('about')},
+    {id: 'music', el: document.getElementById('music')},
+    {id: 'video', el: document.getElementById('video')},
+    {id: 'live', el: document.getElementById('live')},
+    {id: 'contact', el: document.getElementById('contact')}
+  ];
+  var snTicking = false;
+  function setSnActive(id) {
+    snLinks.forEach(function (a) {
+      var on = a.getAttribute('data-sn') === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  function updateScrollUI() {
+    snTicking = false;
+    var docEl = document.documentElement;
+    var y = window.pageYOffset || docEl.scrollTop || 0;
+    var max = Math.max(0, docEl.scrollHeight - window.innerHeight);
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var probe = y + window.innerHeight * 0.45;
+    var activeId = 'top';
+    for (var i = 1; i < snSections.length; i++) {
+      var sec = snSections[i].el;
+      if (!sec) continue;
+      var top = sec.getBoundingClientRect().top + y;
+      if (top <= probe) activeId = snSections[i].id;
+    }
+    if (max > 0 && y >= max - 2) activeId = 'contact';
+    setSnActive(activeId);
+  }
+  function requestScrollUI() {
+    if (snTicking) return;
+    snTicking = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updateScrollUI); else updateScrollUI();
+  }
+  window.addEventListener('scroll', requestScrollUI, { passive: true });
+  window.addEventListener('resize', requestScrollUI);
+  window.addEventListener('load', requestScrollUI);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(requestScrollUI);
+  }
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(requestScrollUI).observe(document.body); } catch (e) {}
+  }
+  snLinks.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('data-sn');
+      ev.preventDefault();
+      if (id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      } else {
+        var target = document.getElementById(id);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      }
+      requestScrollUI();
+    });
+  });
+  updateScrollUI();
 })();
 </script>
 
