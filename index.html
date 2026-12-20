@@ -77,7 +77,7 @@ ul,ol{list-style:none}
 .hero-bg{position:absolute;top:0;right:0;bottom:0;width:min(58vw,780px);z-index:0;display:block;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(253,253,252,.98) 0%,rgba(253,253,252,.78) 40%,rgba(253,253,252,.08) 70%,rgba(253,253,252,.45) 100%),linear-gradient(180deg,rgba(253,253,252,.12) 0%,rgba(253,253,252,0) 30%,rgba(253,253,252,.98) 98%);pointer-events:none}
-@media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 40px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
+@media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 16px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:5/6;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
 .hero-inner{position:relative;z-index:1;width:100%}
 .hero-eyebrow{margin:0 0 26px;font-size:13.5px;font-weight:500;letter-spacing:.045em;color:var(--ink)}
 .hero-name{font-weight:400;max-width:calc(100vw - min(58vw,780px) - max(0px,(100vw - var(--max)) / 2) - var(--pad) - 24px)}
@@ -227,12 +227,14 @@ ul,ol{list-style:none}
 .lang-menu button[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",var(--sans)}
 
 /* floating control chips (draft B) — replaces the old full-width header bar */
-.top-ctl{position:fixed;top:clamp(14px,2.2vw,26px);right:clamp(14px,2.2vw,30px);z-index:70;display:flex;align-items:center;gap:8px}
+.top-ctl{position:fixed;top:clamp(14px,2.2vw,26px);z-index:70;display:flex;align-items:center;gap:8px}
+.top-ctl-left{left:clamp(14px,2.2vw,30px)}
+.top-ctl-right{right:clamp(14px,2.2vw,30px)}
 .top-ctl .lang-btn,.chip-btn{height:42px;margin:0;background:rgba(253,253,252,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:999px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
 .top-ctl .lang-btn{padding:0 14px 0 12px;font-size:11px;font-weight:600;letter-spacing:.06em}
 .top-ctl .lang-btn:hover,.top-ctl .lang-btn[aria-expanded="true"],.chip-btn:hover{border-color:var(--ink)}
 .top-ctl .lang-btn[aria-expanded="true"]{background:rgba(253,253,252,.95)}
-.top-ctl .lang-menu{top:calc(100% + 8px);min-width:176px}
+.top-ctl .lang-menu{top:calc(100% + 8px);left:0;right:auto;min-width:176px}
 .chip-btn{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;flex:none;width:42px;padding:0;text-decoration:none}
 .chip-btn svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 body.menu-open{overflow:hidden}
@@ -240,23 +242,16 @@ body.menu-open{overflow:hidden}
 /* right slide-in drawer */
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.42);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 body.menu-open .scrim{opacity:1;visibility:visible;transition:opacity .35s ease}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(460px,90vw);display:flex;flex-direction:column;padding:22px clamp(22px,3.6vw,44px) 30px;background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(460px,90vw);display:flex;flex-direction:column;padding:26px clamp(36px,5vw,54px) 44px;background:var(--bg);border-left:1px solid var(--line-soft);overflow-y:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s}
 body.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .drawer-cap{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.3em;line-height:1}
 .drawer-close{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
-.drawer-close:hover{border-color:var(--ink);background:rgba(17,17,17,.05)}
-.drawer-nav{display:flex;flex-direction:column;margin-top:clamp(22px,4vh,46px)}
-.drawer-nav a{display:flex;align-items:baseline;gap:18px;padding:clamp(13px,2.1vh,21px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding-left .22s ease}
-.drawer-nav a:first-child{border-top:1px solid var(--line)}
-.drawer-nav a:hover,.drawer-nav a:focus-visible{padding-left:8px}
-.drawer-nav .dn{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em}
-.drawer-nav .dt{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.045em;line-height:1.12}
-.drawer-foot{margin-top:auto;padding-top:36px;display:flex;flex-direction:column;gap:14px}
-.drawer-mail{align-self:flex-start;max-width:100%;font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-decoration:none;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:4px;overflow-wrap:anywhere}
-.drawer-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em}
-.drawer-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
-.drawer-links a:hover{border-bottom-color:var(--ink)}
+.drawer-close:hover{border-color:var(--ink)}
+.drawer-nav{display:flex;flex-direction:column;margin-top:clamp(34px,6vh,64px)}
+.drawer-nav a{display:block;padding:24px 0;text-decoration:none;color:var(--ink);font-size:clamp(19px,1.15vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.3;transition:color .15s ease}
+.drawer-nav a:hover,.drawer-nav a:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+html[lang="zh-Hant"] .drawer-nav a,html[lang="ja"] .drawer-nav a{letter-spacing:.01em}
 
 /* english / french mode (latin hero order) */
 html[lang="en"] body{letter-spacing:-0.004em;word-break:normal}
@@ -298,14 +293,15 @@ html[lang="ja"] .about-body p.lead{letter-spacing:.01em;line-height:1.9}
 html[lang="ja"] .contact-lead{letter-spacing:.01em}
 
 @media (max-width:860px), (max-width:1100px) and (orientation:portrait){
-  .top-ctl{top:14px;right:14px;gap:8px}
+  .top-ctl{top:14px;gap:8px}
+  .top-ctl-left{left:14px}
+  .top-ctl-right{right:14px}
   .top-ctl .lang-btn{padding:0 13px 0 11px}
   .top-ctl .lang-btn,.chip-btn{height:40px}
   .chip-btn{width:40px}
   .chip-btn svg{width:18px;height:18px}
   .lang-menu button{min-height:46px}
-  .drawer{padding:18px 22px 26px}
-  .drawer-nav .dt{font-size:28px}
+  .drawer{padding:20px 36px 36px}
   html[lang="en"] .hero-name .en,html[lang="fr"] .hero-name .en{font-size:clamp(30px,9.2vw,58px);letter-spacing:-0.035em}
   html[lang="en"] .hero-name .ko{margin-top:9px;font-size:12.5px;letter-spacing:.2em}
   html[lang="fr"] .hero-name .ko{margin-top:9px;font-size:12px;letter-spacing:.12em}
@@ -369,10 +365,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <body id="top">
 <a class="skip" href="#about" data-en="Skip to content" data-zh="跳至主要內容" data-ja="本文へスキップ" data-fr="Aller au contenu">본문으로 건너뛰기</a>
 
-<div class="top-ctl">
-  <a class="chip-btn" id="contact-btn" href="#contact" aria-label="문의" data-en-aria="Contact" data-zh-aria="聯絡" data-ja-aria="お問い合わせ" data-fr-aria="Contact" title="문의" data-en-title="Contact" data-zh-title="聯絡" data-ja-title="お問い合わせ" data-fr-title="Contact">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-  </a>
+<div class="top-ctl top-ctl-left">
   <div class="lang" role="group" aria-label="언어" data-en-aria="Language" data-zh-aria="語言" data-ja-aria="言語" data-fr-aria="Langue">
           <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="언어 선택: 한국어">
             <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
@@ -387,6 +380,11 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
             <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><span class="lang-name">Français</span><span class="lang-abbr" aria-hidden="true">FR</span></button></li>
           </ul>
         </div>
+</div>
+<div class="top-ctl top-ctl-right">
+  <a class="chip-btn" id="contact-btn" href="#contact" aria-label="문의" data-en-aria="Contact" data-zh-aria="聯絡" data-ja-aria="お問い合わせ" data-fr-aria="Contact" title="문의" data-en-title="Contact" data-zh-title="聯絡" data-ja-title="お問い合わせ" data-fr-title="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+  </a>
   <button type="button" class="chip-btn" id="menu-btn" aria-controls="menu-drawer" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu" data-zh-aria="選單" data-ja-aria="メニュー" data-fr-aria="Menu" title="메뉴" data-en-title="Menu" data-zh-title="選單" data-ja-title="メニュー" data-fr-title="Menu">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
@@ -399,19 +397,12 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     <button type="button" class="drawer-close" id="drawer-close" aria-label="메뉴 닫기" data-en-aria="Close menu" data-zh-aria="關閉選單" data-ja-aria="メニューを閉じる" data-fr-aria="Fermer le menu"><span aria-hidden="true">×</span></button>
   </div>
   <nav class="drawer-nav" aria-label="섹션" data-en-aria="Sections" data-zh-aria="區段" data-ja-aria="セクション" data-fr-aria="Sections">
-    <a href="#about"><span class="dn" aria-hidden="true">01</span><span class="dt" data-en="About" data-zh="簡介" data-ja="紹介" data-fr="Bio">소개</span></a>
-    <a href="#music"><span class="dn" aria-hidden="true">02</span><span class="dt" data-en="Music" data-zh="音樂" data-ja="音楽" data-fr="Musique">음악</span></a>
-    <a href="#video"><span class="dn" aria-hidden="true">03</span><span class="dt" data-en="Videos" data-zh="影片" data-ja="映像" data-fr="Vidéos">영상</span></a>
-    <a href="#live"><span class="dn" aria-hidden="true">04</span><span class="dt" data-en="Live &amp; Awards" data-zh="演出·獲獎" data-ja="公演・受賞" data-fr="Concerts &amp; prix">공연·수상</span></a>
-    <a href="#contact"><span class="dn" aria-hidden="true">05</span><span class="dt" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</span></a>
+    <a href="#about"><span class="dt" data-en="About" data-zh="簡介" data-ja="紹介" data-fr="Bio">소개</span></a>
+    <a href="#music"><span class="dt" data-en="Music" data-zh="音樂" data-ja="音楽" data-fr="Musique">음악</span></a>
+    <a href="#video"><span class="dt" data-en="Videos" data-zh="影片" data-ja="映像" data-fr="Vidéos">영상</span></a>
+    <a href="#live"><span class="dt" data-en="Live &amp; Awards" data-zh="演出·獲獎" data-ja="公演・受賞" data-fr="Concerts &amp; prix">공연·수상</span></a>
+    <a href="#contact"><span class="dt" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</span></a>
   </nav>
-  <div class="drawer-foot">
-    <a class="drawer-mail" href="mailto:msg131106@gmail.com">msg131106@gmail.com</a>
-    <div class="drawer-links">
-      <a href="https://www.instagram.com/aka__ms/" target="_blank" rel="noopener noreferrer">Instagram @aka__ms</a>
-      <a href="https://www.youtube.com/@MyeongSeoJang" target="_blank" rel="noopener noreferrer">YouTube @MyeongSeoJang</a>
-    </div>
-  </div>
 </aside>
 
 <main>
