@@ -682,16 +682,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   }
   // sound preview chip: off on load -> click plays preview.mp3 -> click pauses (resume where it stopped)
   // -> ended resets currentTime to 0 -> tab hidden or a YouTube/Melon link click pauses any playback.
-  // 2026-12-21: a resume after a mid-track pause fades back in over 1.5s through a Web Audio GainNode
-  // (AudioContext + MediaElementAudioSourceNode). A start from 0 keeps gain = 1.0 so the file's own
-  // 1.5s qsin fade-in is not doubled. If Web Audio is missing or throws, plain audio.play() still works.
+  // 2026-12-21: the resume fade-in was removed; the <audio> element plays and pauses directly,
+  // straight from the file's own audio with no gain shaping.
   var soundBtn = document.getElementById('sound-btn');
   var soundAudio = document.getElementById('sound-preview');
-  var SOUND_FADE_S = 1.5;          // resume fade-in length
-  var SOUND_RESUME_MIN_T = 0.3;     // currentTime above this = mid-track resume (needs fade-in)
-  var soundGraphTried = false;      // createMediaElementSource must be called only once per <audio>
-  var soundGraphOk = false;
-  var soundCtx = null, soundGain = null, soundSource = null;
   function setSoundState(playing) {
     if (!soundBtn) return;
     soundBtn.setAttribute('data-state', playing ? 'playing' : 'off');
@@ -700,68 +694,12 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   function pauseSound() {
     if (soundAudio && !soundAudio.paused) soundAudio.pause();
   }
-  function ensureSoundGraph() {
-    if (soundGraphTried) return soundGraphOk;
-    soundGraphTried = true;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC || !soundAudio) return false;
-      // iOS Safari: keep the preview audible even with the ringer switch off (Safari 17+).
-      try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e0) {}
-      soundCtx = new AC();
-      soundSource = soundCtx.createMediaElementSource(soundAudio);
-      soundGain = soundCtx.createGain();
-      soundGain.gain.value = 1.0;
-      soundSource.connect(soundGain);
-      soundGain.connect(soundCtx.destination);
-      soundGraphOk = true;
-    } catch (e) {
-      soundGraphOk = false;
-      soundCtx = null; soundGain = null; soundSource = null;
-    }
-    return soundGraphOk;
-  }
-  // iOS Safari may hand back a suspended context; resume() has to run inside the click gesture.
-  function wakeSoundCtx() {
-    if (!soundGraphOk || !soundCtx) return;
-    try {
-      if (soundCtx.state !== 'running' && typeof soundCtx.resume === 'function') {
-        var rp = soundCtx.resume();
-        if (rp && typeof rp.catch === 'function') rp.catch(function () {});
-      }
-    } catch (e) {}
-  }
-  function resetSoundGain() {
-    if (!soundGraphOk || !soundGain) return;
-    try {
-      var now = soundCtx.currentTime;
-      soundGain.gain.cancelScheduledValues(now);
-      soundGain.gain.setValueAtTime(1.0, now);
-    } catch (e) {}
-  }
-  function fadeInSoundGain() {
-    if (!soundGraphOk || !soundGain) return;
-    try {
-      var now = soundCtx.currentTime;
-      var g = soundGain.gain;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(0.001, now);
-      g.exponentialRampToValueAtTime(1.0, now + SOUND_FADE_S);
-    } catch (e) {
-      try { soundGain.gain.value = 1.0; } catch (e2) {}
-    }
-  }
   if (soundBtn && soundAudio) {
     soundBtn.addEventListener('click', function () {
       if (soundAudio.paused) {
-        var resumeFromMid = soundAudio.currentTime > SOUND_RESUME_MIN_T;
-        if (ensureSoundGraph()) {
-          wakeSoundCtx();
-          if (resumeFromMid) fadeInSoundGain(); else resetSoundGain();
-        }
         var pr = soundAudio.play();
         if (pr && typeof pr.catch === 'function') {
-          pr.catch(function () { resetSoundGain(); setSoundState(false); });
+          pr.catch(function () { setSoundState(false); });
         }
       } else {
         soundAudio.pause();
@@ -774,7 +712,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       // rewinding currentTime to 0 would immediately start playback again.
       soundAudio.pause();
       try { soundAudio.currentTime = 0; } catch (e) {}
-      resetSoundGain();
       setSoundState(false);
     });
     document.addEventListener('visibilitychange', function () {
