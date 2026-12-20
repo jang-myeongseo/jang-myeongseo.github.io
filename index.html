@@ -75,7 +75,7 @@ ul,ol{list-style:none}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:112px 0 72px;background:#fdfdfc}
 .hero-bg{position:absolute;top:0;right:0;bottom:0;width:min(58vw,780px);z-index:0;display:block;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;filter:brightness(1.02) contrast(1.03);-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(253,253,252,.98) 0%,rgba(253,253,252,.78) 40%,rgba(253,253,252,.08) 70%,rgba(253,253,252,.45) 100%),linear-gradient(180deg,rgba(253,253,252,.12) 0%,rgba(253,253,252,0) 30%,rgba(253,253,252,.98) 98%);pointer-events:none}
 @media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 16px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:5/6;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
 .hero-inner{position:relative;z-index:1;width:100%}
@@ -393,7 +393,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <div class="scrim" id="drawer-scrim" aria-hidden="true"></div>
 <aside class="drawer" id="menu-drawer" aria-hidden="true" aria-label="메뉴" data-en-aria="Menu" data-zh-aria="選單" data-ja-aria="メニュー" data-fr-aria="Menu">
   <div class="drawer-head">
-    <span class="drawer-cap" aria-hidden="true">INDEX</span>
+    <span class="drawer-cap" aria-hidden="true" data-en="JANG MYEONGSEO" data-zh="張名舒" data-ja="チャン・ミョンソ" data-fr="JANG MYEONGSEO">장명서</span>
     <button type="button" class="drawer-close" id="drawer-close" aria-label="메뉴 닫기" data-en-aria="Close menu" data-zh-aria="關閉選單" data-ja-aria="メニューを閉じる" data-fr-aria="Fermer le menu"><span aria-hidden="true">×</span></button>
   </div>
   <nav class="drawer-nav" aria-label="섹션" data-en-aria="Sections" data-zh-aria="區段" data-ja-aria="セクション" data-fr-aria="Sections">
