@@ -9,6 +9,15 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="장명서 — 정가 음악가">
 <meta property="og:description" content="천 년의 역사를 지닌 한국의 전통 성악, 정가를 현대적인 감각으로 풀어내는 정가 음악가.">
+<meta property="og:image" content="https://jang-myeongseo.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="장명서 — 정가 음악가">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="장명서 — 정가 음악가">
+<meta name="twitter:description" content="정가 음악가 장명서. 국가무형유산 가곡 이수자. 대표곡, 음반, 공연, 영상과 섭외 문의.">
+<meta name="twitter:image" content="https://jang-myeongseo.github.io/og-image.jpg">
+<meta name="twitter:image:alt" content="장명서 — 정가 음악가">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
@@ -61,23 +70,17 @@ ul,ol{list-style:none}
 .skip{position:absolute;left:-9999px;top:0;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:10px 14px;font-size:14px;z-index:100}
 .skip:focus{left:12px;top:12px}
 
-/* header */
-.site-head{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(253,253,252,.86);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line-soft)}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.brand{font-weight:700;font-size:17px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.nav{display:flex;gap:clamp(14px,2.2vw,32px)}
-.nav a{font-size:14px;color:var(--ink);text-decoration:none;letter-spacing:.01em;padding:6px 0;white-space:nowrap}
-.nav a:hover{color:var(--ink)}
+/* header: replaced by the floating chips (.top-ctl) and the drawer, defined in the language-switch block */
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:112px 0 72px;background:#fdfdfc}
 .hero-bg{position:absolute;top:0;right:0;bottom:0;width:min(58vw,780px);z-index:0;display:block;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;filter:brightness(1.02) contrast(1.03);-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;-webkit-mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%);mask-image:radial-gradient(ellipse 86% 86% at 54% 44%,#000 42%,transparent 94%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(253,253,252,.98) 0%,rgba(253,253,252,.78) 40%,rgba(253,253,252,.08) 70%,rgba(253,253,252,.45) 100%),linear-gradient(180deg,rgba(253,253,252,.12) 0%,rgba(253,253,252,0) 30%,rgba(253,253,252,.98) 98%);pointer-events:none}
-@media (max-width:860px){.hero{display:block;min-height:auto;padding:56px 0 44px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
+@media (max-width:860px), (max-width:1100px) and (orientation:portrait){.hero{display:block;min-height:auto;padding:0 0 40px}.hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;margin:0 auto -42px}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 98%);mask-image:linear-gradient(180deg,#000 58%,transparent 98%)}.hero::after{display:none}}
 .hero-inner{position:relative;z-index:1;width:100%}
 .hero-eyebrow{margin:0 0 26px;font-size:13.5px;font-weight:500;letter-spacing:.045em;color:var(--ink)}
-.hero-name{font-weight:400}
+.hero-name{font-weight:400;max-width:calc(100vw - min(58vw,780px) - max(0px,(100vw - var(--max)) / 2) - var(--pad) - 24px)}
 .hero-name .ko{display:block;font-size:clamp(62px,8.6vw,126px);font-weight:700;letter-spacing:-0.045em;line-height:.96;color:#111111}
 .hero-name .en{display:block;margin-top:14px;font-size:clamp(14px,1.55vw,22px);font-weight:400;letter-spacing:.22em;color:var(--ink)}
 .hero-lede{margin-top:30px;max-width:25em;font-size:clamp(16px,1.3vw,19.5px);line-height:1.8;font-weight:300;color:var(--ink)}
@@ -95,7 +98,7 @@ ul,ol{list-style:none}
 .hero-contact:hover span{border-color:var(--ink)}
 
 /* section frame */
-.sec{padding:clamp(76px,9vw,134px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:62px}
+.sec{padding:clamp(76px,9vw,134px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:24px}
 .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(34px,4.6vw,62px)}
 .sec-head .idx{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--ink)}
 .sec-head h2{font-size:clamp(30px,3.5vw,46px);font-weight:700;letter-spacing:-0.035em;line-height:1.1}
@@ -182,20 +185,14 @@ ul,ol{list-style:none}
 /* mobile */
 @media (max-width:860px), (max-width:1100px) and (orientation:portrait){
   body{font-size:16px}
-  .head-row{height:56px}
-  .brand{font-size:16px}
-  .nav{gap:14px}
-  .nav a{font-size:13px}
-  .hero{align-items:flex-end;padding:56px 0 40px}
-  .hero-bg img{object-position:center 60%}
-  .hero::after{display:none}
+  .hero-name{max-width:none}
   .hero-eyebrow{margin-bottom:15px;font-size:12.5px}
   .hero-name .ko{font-size:clamp(52px,15vw,74px)}
   .hero-name .en{margin-top:9px;font-size:12.5px;letter-spacing:.2em}
   .hero-lede{margin-top:18px;max-width:none;font-size:15.5px;line-height:1.72}
   .hero-links{margin-top:24px;gap:16px;align-items:flex-start}
   .hero-contact{padding-left:0;border-left:0}
-  .sec{scroll-margin-top:56px}
+  .sec{scroll-margin-top:16px}
   .about-grid,.live-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
   .about-aside{position:static}
   .quote{margin-bottom:34px}
@@ -207,13 +204,8 @@ ul,ol{list-style:none}
   .disc-list li{grid-template-columns:46px 1fr;gap:12px}
   .foot-row{flex-direction:column;gap:6px}
 }
-@media (max-width:420px){
-  .nav{gap:11px}
-  .nav a{font-size:12.5px}
-}
 
 /* language switch */
-.head-right{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);min-width:0}
 .lang{position:relative;flex:none;font-family:var(--mono)}
 .lang-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:5px;height:34px;margin:0;padding:0 9px 0 8px;background:transparent;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.06em;color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background-color .15s ease}
 .lang-btn:hover{border-color:var(--ink)}
@@ -234,10 +226,42 @@ ul,ol{list-style:none}
 .lang-menu button[lang="zh-Hant"]{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",var(--sans)}
 .lang-menu button[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",var(--sans)}
 
+/* floating control chips (draft B) — replaces the old full-width header bar */
+.top-ctl{position:fixed;top:clamp(14px,2.2vw,26px);right:clamp(14px,2.2vw,30px);z-index:70;display:flex;align-items:center;gap:8px}
+.top-ctl .lang-btn,.chip-btn{height:42px;margin:0;background:rgba(253,253,252,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:999px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.top-ctl .lang-btn{padding:0 14px 0 12px;font-size:11px;font-weight:600;letter-spacing:.06em}
+.top-ctl .lang-btn:hover,.top-ctl .lang-btn[aria-expanded="true"],.chip-btn:hover{border-color:var(--ink)}
+.top-ctl .lang-btn[aria-expanded="true"]{background:rgba(253,253,252,.95)}
+.top-ctl .lang-menu{top:calc(100% + 8px);min-width:176px}
+.chip-btn{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;flex:none;width:42px;padding:0;text-decoration:none}
+.chip-btn svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.menu-open{overflow:hidden}
+
+/* right slide-in drawer */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.42);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+body.menu-open .scrim{opacity:1;visibility:visible;transition:opacity .35s ease}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(460px,90vw);display:flex;flex-direction:column;padding:22px clamp(22px,3.6vw,44px) 30px;background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s}
+body.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.drawer-cap{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.3em;line-height:1}
+.drawer-close{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.drawer-close:hover{border-color:var(--ink);background:rgba(17,17,17,.05)}
+.drawer-nav{display:flex;flex-direction:column;margin-top:clamp(22px,4vh,46px)}
+.drawer-nav a{display:flex;align-items:baseline;gap:18px;padding:clamp(13px,2.1vh,21px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding-left .22s ease}
+.drawer-nav a:first-child{border-top:1px solid var(--line)}
+.drawer-nav a:hover,.drawer-nav a:focus-visible{padding-left:8px}
+.drawer-nav .dn{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em}
+.drawer-nav .dt{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.045em;line-height:1.12}
+.drawer-foot{margin-top:auto;padding-top:36px;display:flex;flex-direction:column;gap:14px}
+.drawer-mail{align-self:flex-start;max-width:100%;font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-decoration:none;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:4px;overflow-wrap:anywhere}
+.drawer-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em}
+.drawer-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.drawer-links a:hover{border-bottom-color:var(--ink)}
+
 /* english / french mode (latin hero order) */
 html[lang="en"] body{letter-spacing:-0.004em;word-break:normal}
 html[lang="en"] .hero-name,html[lang="fr"] .hero-name{display:flex;flex-direction:column;align-items:flex-start}
-html[lang="en"] .hero-name .en,html[lang="fr"] .hero-name .en{order:1;margin-top:0;font-size:clamp(42px,5.6vw,88px);font-weight:700;letter-spacing:-0.04em;line-height:.98;color:#111111}
+html[lang="en"] .hero-name .en,html[lang="fr"] .hero-name .en{order:1;margin-top:0;font-size:clamp(32px,3.8vw,78px);font-weight:700;letter-spacing:-0.04em;line-height:.98;color:#111111}
 html[lang="en"] .hero-name .ko{order:2;margin-top:14px;font-size:clamp(14px,1.5vw,20px);font-weight:400;letter-spacing:.24em;line-height:1.2;color:var(--ink)}
 html[lang="fr"] .hero-name .ko{order:2;margin-top:14px;font-size:clamp(13px,1.35vw,18px);font-weight:400;letter-spacing:.14em;line-height:1.2;color:var(--ink)}
 
@@ -263,7 +287,7 @@ html[lang="zh-Hant"] .contact-lead{letter-spacing:.01em}
 
 /* japanese mode */
 html[lang="ja"] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em;word-break:normal;line-height:1.85}
-html[lang="ja"] .hero-name .ko{font-weight:700;font-size:clamp(42px,8.2vw,110px);letter-spacing:.005em;line-height:1.08;font-family:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",-apple-system,sans-serif}
+html[lang="ja"] .hero-name .ko{font-weight:700;font-size:clamp(32px,4.0vw,72px);letter-spacing:.005em;line-height:1.08;font-family:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",-apple-system,sans-serif}
 html[lang="ja"] .hero-name .en{margin-top:16px;font-size:clamp(12.5px,1.3vw,18px);letter-spacing:.14em}
 html[lang="ja"] .hero-lede{letter-spacing:.02em}
 html[lang="ja"] .sec-head h2{letter-spacing:.02em;line-height:1.25}
@@ -274,9 +298,14 @@ html[lang="ja"] .about-body p.lead{letter-spacing:.01em;line-height:1.9}
 html[lang="ja"] .contact-lead{letter-spacing:.01em}
 
 @media (max-width:860px), (max-width:1100px) and (orientation:portrait){
-  .head-right{gap:10px}
-  .lang-btn{height:38px;padding:0 9px 0 8px}
+  .top-ctl{top:14px;right:14px;gap:8px}
+  .top-ctl .lang-btn{padding:0 13px 0 11px}
+  .top-ctl .lang-btn,.chip-btn{height:40px}
+  .chip-btn{width:40px}
+  .chip-btn svg{width:18px;height:18px}
   .lang-menu button{min-height:46px}
+  .drawer{padding:18px 22px 26px}
+  .drawer-nav .dt{font-size:28px}
   html[lang="en"] .hero-name .en,html[lang="fr"] .hero-name .en{font-size:clamp(30px,9.2vw,58px);letter-spacing:-0.035em}
   html[lang="en"] .hero-name .ko{margin-top:9px;font-size:12.5px;letter-spacing:.2em}
   html[lang="fr"] .hero-name .ko{margin-top:9px;font-size:12px;letter-spacing:.12em}
@@ -284,44 +313,19 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   html[lang="zh-Hant"] .hero-name .en,html[lang="ja"] .hero-name .en{margin-top:11px;font-size:12px;letter-spacing:.12em}
   html[lang="zh-Hant"] .hero-name .ko{font-size:clamp(52px,15vw,74px)}
 }
-@media (max-width:520px){
-  html[lang="fr"] .nav{gap:10px}
-  html[lang="fr"] .nav a{font-size:12px}
-  html[lang="ja"] .nav{gap:10px}
-  html[lang="ja"] .nav a{font-size:12px}
-  html[lang="zh-Hant"] .nav{gap:11px}
-  html[lang="zh-Hant"] .nav a{font-size:12.5px}
-}
 @media (max-width:420px){
-  html[lang="en"] .nav{gap:8px}
-  html[lang="en"] .nav a{font-size:11.5px}
-  html[lang="fr"] .nav{gap:7px}
-  html[lang="fr"] .nav a{font-size:11px}
-  html[lang="ja"] .nav{gap:8px}
-  html[lang="ja"] .nav a{font-size:11.5px}
-  html[lang="zh-Hant"] .nav{gap:8px}
-  html[lang="zh-Hant"] .nav a{font-size:11.5px}
-  .head-right{gap:8px}
-  .lang-btn{gap:4px;padding:0 8px 0 7px;font-size:10.5px}
+  .top-ctl{gap:6px}
+  .top-ctl .lang-btn{gap:4px;padding:0 11px 0 9px;font-size:10.5px}
   .lang-globe{width:12px;height:12px}
   .lang-caret{width:8px;height:8px}
 }
 @media (max-width:359px){
-  html[lang="en"] .head-row{gap:8px}
-  html[lang="en"] .nav{gap:6px}
-  html[lang="en"] .nav a{font-size:10.5px}
-  html[lang="en"] .brand{font-size:15px}
-  html[lang="fr"] .nav{gap:5px}
-  html[lang="fr"] .nav a{font-size:10px}
-  html[lang="ja"] .nav{gap:5px}
-  html[lang="ja"] .nav a{font-size:10.5px}
-  html[lang="zh-Hant"] .nav{gap:6px}
-  html[lang="zh-Hant"] .nav a{font-size:10.5px}
-  .head-row{gap:6px}
-  .brand{font-size:15px}
-  .head-right{gap:6px}
-  .lang-btn{gap:3px;padding:0 6px;height:34px;font-size:10px;letter-spacing:.03em}
+  .top-ctl{gap:5px}
+  .top-ctl .lang-btn{gap:3px;padding:0 9px;height:36px;font-size:10px;letter-spacing:.03em}
   .lang-globe{display:none}
+  .top-ctl .lang-btn,.chip-btn{height:36px}
+  .chip-btn{width:36px}
+  .chip-btn svg{width:16px;height:16px}
 }
 </style>
 <link rel="canonical" href="https://jang-myeongseo.github.io/">
@@ -365,34 +369,50 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <body id="top">
 <a class="skip" href="#about" data-en="Skip to content" data-zh="跳至主要內容" data-ja="本文へスキップ" data-fr="Aller au contenu">본문으로 건너뛰기</a>
 
-<header class="site-head">
-  <div class="wrap head-row">
-    <a class="brand" href="#top" aria-label="장명서 — 맨 위로" data-en-aria="Jang Myeongseo — back to top" data-zh-aria="張名舒 — 回到頂端" data-ja-aria="チャン・ミョンソ — トップへ戻る" data-fr-aria="Jang Myeongseo — retour en haut">장명서</a>
-    <div class="head-right">
-      <nav class="nav" aria-label="섹션" data-en-aria="Sections" data-zh-aria="區段" data-ja-aria="セクション" data-fr-aria="Sections">
-        <a href="#about" data-en="About" data-zh="簡介" data-ja="紹介" data-fr="Bio">소개</a>
-        <a href="#music" data-en="Music" data-zh="音樂" data-ja="音楽" data-fr="Musique">음악</a>
-        <a href="#video" data-en="Videos" data-zh="影片" data-ja="映像" data-fr="Vidéos">영상</a>
-        <a href="#live" data-en="Live" data-zh="演出" data-ja="公演" data-fr="Live">공연</a>
-        <a href="#contact" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</a>
-      </nav>
-      <div class="lang" role="group" aria-label="언어" data-en-aria="Language" data-zh-aria="語言" data-ja-aria="言語" data-fr-aria="Langue">
-        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="언어 선택: 한국어">
-          <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
-          <span class="lang-code">KR</span>
-          <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <ul class="lang-menu" id="lang-menu" role="menu" aria-labelledby="lang-btn" hidden>
-          <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="ko" lang="ko"><span class="lang-name">한국어</span><span class="lang-abbr" aria-hidden="true">KR</span></button></li>
-          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en"><span class="lang-name">English</span><span class="lang-abbr" aria-hidden="true">EN</span></button></li>
-          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="zh" lang="zh-Hant"><span class="lang-name">繁體中文</span><span class="lang-abbr" aria-hidden="true">繁</span></button></li>
-          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja"><span class="lang-name">日本語</span><span class="lang-abbr" aria-hidden="true">日</span></button></li>
-          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><span class="lang-name">Français</span><span class="lang-abbr" aria-hidden="true">FR</span></button></li>
-        </ul>
-      </div>
+<div class="top-ctl">
+  <a class="chip-btn" id="contact-btn" href="#contact" aria-label="문의" data-en-aria="Contact" data-zh-aria="聯絡" data-ja-aria="お問い合わせ" data-fr-aria="Contact" title="문의" data-en-title="Contact" data-zh-title="聯絡" data-ja-title="お問い合わせ" data-fr-title="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+  </a>
+  <div class="lang" role="group" aria-label="언어" data-en-aria="Language" data-zh-aria="語言" data-ja-aria="言語" data-fr-aria="Langue">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="언어 선택: 한국어">
+            <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
+            <span class="lang-code">KR</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu" aria-labelledby="lang-btn" hidden>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="ko" lang="ko"><span class="lang-name">한국어</span><span class="lang-abbr" aria-hidden="true">KR</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en"><span class="lang-name">English</span><span class="lang-abbr" aria-hidden="true">EN</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="zh" lang="zh-Hant"><span class="lang-name">繁體中文</span><span class="lang-abbr" aria-hidden="true">繁</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja"><span class="lang-name">日本語</span><span class="lang-abbr" aria-hidden="true">日</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><span class="lang-name">Français</span><span class="lang-abbr" aria-hidden="true">FR</span></button></li>
+          </ul>
+        </div>
+  <button type="button" class="chip-btn" id="menu-btn" aria-controls="menu-drawer" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu" data-zh-aria="選單" data-ja-aria="メニュー" data-fr-aria="Menu" title="메뉴" data-en-title="Menu" data-zh-title="選單" data-ja-title="メニュー" data-fr-title="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+  </button>
+</div>
+
+<div class="scrim" id="drawer-scrim" aria-hidden="true"></div>
+<aside class="drawer" id="menu-drawer" aria-hidden="true" aria-label="메뉴" data-en-aria="Menu" data-zh-aria="選單" data-ja-aria="メニュー" data-fr-aria="Menu">
+  <div class="drawer-head">
+    <span class="drawer-cap" aria-hidden="true">INDEX</span>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="메뉴 닫기" data-en-aria="Close menu" data-zh-aria="關閉選單" data-ja-aria="メニューを閉じる" data-fr-aria="Fermer le menu"><span aria-hidden="true">×</span></button>
+  </div>
+  <nav class="drawer-nav" aria-label="섹션" data-en-aria="Sections" data-zh-aria="區段" data-ja-aria="セクション" data-fr-aria="Sections">
+    <a href="#about"><span class="dn" aria-hidden="true">01</span><span class="dt" data-en="About" data-zh="簡介" data-ja="紹介" data-fr="Bio">소개</span></a>
+    <a href="#music"><span class="dn" aria-hidden="true">02</span><span class="dt" data-en="Music" data-zh="音樂" data-ja="音楽" data-fr="Musique">음악</span></a>
+    <a href="#video"><span class="dn" aria-hidden="true">03</span><span class="dt" data-en="Videos" data-zh="影片" data-ja="映像" data-fr="Vidéos">영상</span></a>
+    <a href="#live"><span class="dn" aria-hidden="true">04</span><span class="dt" data-en="Live &amp; Awards" data-zh="演出·獲獎" data-ja="公演・受賞" data-fr="Concerts &amp; prix">공연·수상</span></a>
+    <a href="#contact"><span class="dn" aria-hidden="true">05</span><span class="dt" data-en="Contact" data-zh="洽詢" data-ja="お問い合わせ" data-fr="Contact">문의</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="drawer-mail" href="mailto:msg131106@gmail.com">msg131106@gmail.com</a>
+    <div class="drawer-links">
+      <a href="https://www.instagram.com/aka__ms/" target="_blank" rel="noopener noreferrer">Instagram @aka__ms</a>
+      <a href="https://www.youtube.com/@MyeongSeoJang" target="_blank" rel="noopener noreferrer">YouTube @MyeongSeoJang</a>
     </div>
   </div>
-</header>
+</aside>
 
 <main>
 <section class="hero" aria-label="장명서" data-en-aria="Jang Myeongseo" data-zh-aria="張名舒" data-ja-aria="チャン・ミョンソ" data-fr-aria="Jang Myeongseo">
@@ -449,7 +469,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
         <a href="https://www.youtube.com/watch?v=j3-SWDeF7dg" target="_blank" rel="noopener noreferrer">
           <span class="tracks-num">02</span>
           <span class="tracks-main">
-            <span class="tracks-title" data-en="Jinchan (진찬)" data-zh="進饌 (Jinchan)" data-ja="ジンチャン (Jinchan)" data-fr="Jinchan (진찬)">진찬 (Jinchan)</span>
+            <span class="tracks-title" data-en="Jinchan (進饌)" data-zh="進饌 (Jinchan)" data-ja="ジンチャン (進饌)" data-fr="Jinchan (進饌)">진찬 (Jinchan)</span>
             <span class="tracks-credit" data-en="Second Moon × Jang Myeongseo · 2026" data-zh="Second Moon (두번째달) × 張名舒 · 2026" data-ja="Second Moon（두번째달）× チャン・ミョンソ · 2026" data-fr="Second Moon (두번째달) × Jang Myeongseo · 2026">두번째달 × 장명서 · 2026</span>
           </span>
           <span class="tracks-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="lbl">YouTube</span></span> 
@@ -597,6 +617,43 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <script>
 (function () {
   var root = document.documentElement;
+  var body = document.body;
+  var menuBtn = document.getElementById('menu-btn');
+  var drawer = document.getElementById('menu-drawer');
+  var scrim = document.getElementById('drawer-scrim');
+  var drawerClose = document.getElementById('drawer-close');
+  var contactBtn = document.getElementById('contact-btn');
+  var navOpen = false;
+  function setNav(v) {
+    if (!menuBtn || !drawer) return;
+    navOpen = !!v;
+    body.classList.toggle('menu-open', navOpen);
+    menuBtn.setAttribute('aria-expanded', navOpen ? 'true' : 'false');
+    drawer.setAttribute('aria-hidden', navOpen ? 'false' : 'true');
+    if (scrim) scrim.setAttribute('aria-hidden', navOpen ? 'false' : 'true');
+    if (navOpen) { if (typeof setMenu === 'function') setMenu(false, false); if (drawerClose) drawerClose.focus(); }
+    else if (document.activeElement && drawer.contains(document.activeElement)) { menuBtn.focus(); }
+  }
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () { setNav(!navOpen); });
+    if (drawerClose) drawerClose.addEventListener('click', function () { setNav(false); });
+    if (scrim) scrim.addEventListener('click', function () { setNav(false); });
+    Array.prototype.forEach.call(drawer.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { setNav(false); });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (navOpen && (ev.key === 'Escape' || ev.key === 'Esc')) { ev.preventDefault(); setNav(false); menuBtn.focus(); }
+    });
+  }
+  if (contactBtn) {
+    contactBtn.addEventListener('click', function (ev) {
+      var target = document.getElementById('contact');
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#contact'); } catch (e) {}
+    });
+  }
   var META = {
     ko: {
       htmlLang: 'ko',
@@ -652,13 +709,17 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   var textEls = Array.prototype.slice.call(document.querySelectorAll('[data-en],[data-zh],[data-ja],[data-fr]'));
   var altEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-alt],[data-zh-alt],[data-ja-alt],[data-fr-alt]'));
   var ariaEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria],[data-zh-aria],[data-ja-aria],[data-fr-aria]'));
+  var titleEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-title],[data-zh-title],[data-ja-title],[data-fr-title]'));
   var koText = textEls.map(function (el) { return el.textContent; });
   var koAlt = altEls.map(function (el) { return el.getAttribute('alt'); });
   var koAria = ariaEls.map(function (el) { return el.getAttribute('aria-label'); });
+  var koTitle = titleEls.map(function (el) { return el.getAttribute('title'); });
   var metaDesc = document.querySelector('meta[name="description"]');
   var metaOgTitle = document.querySelector('meta[property="og:title"]');
   var metaOgDesc = document.querySelector('meta[property="og:description"]');
   var metaOgLocale = document.querySelector('meta[property="og:locale"]');
+  var metaTwTitle = document.querySelector('meta[name="twitter:title"]');
+  var metaTwDesc = document.querySelector('meta[name="twitter:description"]');
   var heroEnSpan = document.querySelector('.hero-name .en');
   var langBtn = document.getElementById('lang-btn');
   var langCode = langBtn ? langBtn.querySelector('.lang-code') : null;
@@ -682,11 +743,17 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       var v = isKo ? koAria[i] : el.getAttribute('data-' + lang + '-aria');
       el.setAttribute('aria-label', (v === null) ? koAria[i] : v);
     });
+    titleEls.forEach(function (el, i) {
+      var v = isKo ? koTitle[i] : el.getAttribute('data-' + lang + '-title');
+      if (v !== null) el.setAttribute('title', v);
+    });
     document.title = m.title;
     if (metaDesc) metaDesc.setAttribute('content', m.desc);
     if (metaOgTitle) metaOgTitle.setAttribute('content', m.ogTitle);
     if (metaOgDesc) metaOgDesc.setAttribute('content', m.ogDesc);
     if (metaOgLocale) metaOgLocale.setAttribute('content', m.ogLocale);
+    if (metaTwTitle) metaTwTitle.setAttribute('content', m.ogTitle);
+    if (metaTwDesc) metaTwDesc.setAttribute('content', m.ogDesc);
     if (langCode) langCode.textContent = m.code;
     if (langBtn) langBtn.setAttribute('aria-label', m.langLabel);
     langItems.forEach(function (it) {
