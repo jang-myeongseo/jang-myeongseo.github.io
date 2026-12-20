@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jang-myeongseo.github.io/sitemap.xml
