@@ -346,6 +346,13 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   /* 2026-12-21 feedback: no text beside the ticks at rest or on hover — ticks only, section name via native title tooltip + aria-label. */
   .scroll-nav .sn-item:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 }
+/* press kit (one-click downloads, 2026-12-21) */
+.press-kit{margin-top:clamp(12px,1.4vw,20px);padding-top:clamp(4px,.6vw,10px);border-top:1px solid rgba(17,17,17,.08)}
+.press-links{margin-left:auto;display:inline-flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;column-gap:clamp(8px,1vw,14px);row-gap:2px}
+.press-links .contact-link{margin-left:0}
+@media (max-width:420px){
+  .press-links{column-gap:6px}
+}
 </style>
 <link rel="canonical" href="https://jang-myeongseo.github.io/">
 <link rel="alternate" hreflang="ko" href="https://jang-myeongseo.github.io/">
@@ -631,6 +638,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
         <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span><span class="contact-name">Instagram</span><a class="contact-link" href="https://www.instagram.com/aka__ms/" target="_blank" rel="noopener noreferrer">@aka__ms</a></li>
         <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8-5-2.8z"/></svg></span><span class="contact-name">YouTube</span><a class="contact-link" href="https://www.youtube.com/@MyeongSeoJang" target="_blank" rel="noopener noreferrer">@MyeongSeoJang</a></li>
         <li><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path d="M9 17.5V6.5l10-2v11"/></svg></span><span class="contact-name">Melon</span><a class="contact-link" href="https://www.melon.com/artist/timeline.htm?artistId=2641458" target="_blank" rel="noopener noreferrer" data-en="Artist page" data-zh="藝人頁面" data-ja="アーティストページ" data-fr="Page artiste">아티스트 페이지</a></li>
+      </ul>
+      <ul class="contact-list press-kit" aria-label="프레스 키트" data-en-aria="Press Kit" data-zh-aria="新聞資料" data-ja-aria="プレスキット" data-fr-aria="Dossier de presse">
+        <li class="press-row"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8v11.4"/><path d="m7.6 10.8 4.4 4.4 4.4-4.4"/><path d="M4.5 19.8h15"/></svg></span><span class="contact-name" data-en="Press Kit" data-zh="新聞資料" data-ja="プレスキット" data-fr="Dossier de presse">프레스 키트</span><span class="press-links"><a class="contact-link" href="/Jang-Myeongseo-EPK-KR.pdf" download="Jang-Myeongseo-EPK-KR.pdf" type="application/pdf" hreflang="ko" data-en="PDF · Korean" data-zh="PDF · 韓語" data-ja="PDF · 韓国語" data-fr="PDF · coréen">PDF · 한국어</a><a class="contact-link" href="/Jang-Myeongseo-EPK-EN.pdf" download="Jang-Myeongseo-EPK-EN.pdf" type="application/pdf" hreflang="en" lang="en" data-en="PDF · English" data-zh="PDF · 英語" data-ja="PDF · 英語" data-fr="PDF · anglais">PDF · English</a></span></li>
+        <li class="press-row"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.4" cy="9.9" r="1.4"/><path d="m4.2 16.6 4.4-3.9 3.9 3.4 2.5-2 4.8 3.8"/></svg></span><span class="contact-name" data-en="Press Photo" data-zh="宣傳照" data-ja="プレス写真" data-fr="Photo de presse">보도사진</span><a class="contact-link" href="/Jang-Myeongseo-Press-Photo.jpg" download="Jang-Myeongseo-Press-Photo.jpg" type="image/jpeg" data-en="JPG · 2000×3000" data-zh="JPG · 2000×3000" data-ja="JPG · 2000×3000" data-fr="JPG · 2000×3000">JPG · 2000×3000</a></li>
       </ul>
     </div>
   </div>
