@@ -353,6 +353,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 @media (max-width:420px){
   .press-links{column-gap:6px}
 }
+/* footer profile photo download link (2026-12-21) */
+.foot-dl{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;letter-spacing:.04em;color:inherit;opacity:.5;text-decoration:none;white-space:nowrap;transition:opacity .15s ease}
+.foot-dl:hover,.foot-dl:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.foot-dl .arr{font-size:11px;line-height:1}
 </style>
 <link rel="canonical" href="https://jang-myeongseo.github.io/">
 <link rel="alternate" hreflang="ko" href="https://jang-myeongseo.github.io/">
@@ -641,7 +645,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       </ul>
       <ul class="contact-list press-kit" aria-label="프레스 키트" data-en-aria="Press Kit" data-zh-aria="新聞資料" data-ja-aria="プレスキット" data-fr-aria="Dossier de presse">
         <li class="press-row"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8v11.4"/><path d="m7.6 10.8 4.4 4.4 4.4-4.4"/><path d="M4.5 19.8h15"/></svg></span><span class="contact-name" data-en="Press Kit" data-zh="新聞資料" data-ja="プレスキット" data-fr="Dossier de presse">프레스 키트</span><span class="press-links"><a class="contact-link" href="/Jang-Myeongseo-EPK-KR.pdf" download="Jang-Myeongseo-EPK-KR.pdf" type="application/pdf" hreflang="ko" data-en="PDF · Korean" data-zh="PDF · 韓語" data-ja="PDF · 韓国語" data-fr="PDF · coréen">PDF · 한국어</a><a class="contact-link" href="/Jang-Myeongseo-EPK-EN.pdf" download="Jang-Myeongseo-EPK-EN.pdf" type="application/pdf" hreflang="en" lang="en" data-en="PDF · English" data-zh="PDF · 英語" data-ja="PDF · 英語" data-fr="PDF · anglais">PDF · English</a></span></li>
-        <li class="press-row"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.4" cy="9.9" r="1.4"/><path d="m4.2 16.6 4.4-3.9 3.9 3.4 2.5-2 4.8 3.8"/></svg></span><span class="contact-name" data-en="Profile Photo" data-zh="個人照片" data-ja="プロフィール写真" data-fr="Photo de profil">프로필 사진</span><a class="contact-link" href="/Jang-Myeongseo-Press-Photo.jpg" download="Jang-Myeongseo-Press-Photo.jpg" type="image/jpeg" data-en="JPG" data-zh="JPG" data-ja="JPG" data-fr="JPG">JPG</a></li>
       </ul>
     </div>
   </div>
@@ -651,6 +654,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span lang="en">© 2026 TRUEVOICE</span>
+    <a class="foot-dl" href="/Jang-Myeongseo-Press-Photo.jpg" download="Jang-Myeongseo-Press-Photo.jpg" type="image/jpeg"><span data-en="Profile Photo" data-zh="個人照片" data-ja="プロフィール写真" data-fr="Photo de profil">프로필 사진</span><span class="arr" aria-hidden="true">↓</span></a>
   </div>
 </footer>
 
