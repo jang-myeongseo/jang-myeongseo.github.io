@@ -353,10 +353,36 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 @media (max-width:420px){
   .press-links{column-gap:6px}
 }
-/* footer profile photo download link (2026-12-21) */
-.foot-dl{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;letter-spacing:.04em;color:inherit;opacity:.5;text-decoration:none;white-space:nowrap;transition:opacity .15s ease}
-.foot-dl:hover,.foot-dl:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
-.foot-dl .arr{font-size:11px;line-height:1}
+/* stage stills strip (2026-12-21): 3 photos between #about and #music, no heading, no captions */
+.sec-stage{padding:clamp(40px,4.4vw,68px) 0;border-top:1px solid var(--line-soft)}
+.stage-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,22px);margin:0;padding:0;list-style:none}
+.stage-strip:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.stage-shot{min-width:0;margin:0;padding:0}
+.stage-shot figure{margin:0;padding:0}
+.stage-frame{position:relative;overflow:hidden;background:#f2f1ed;height:clamp(280px,20.5vw,320px)}
+.stage-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.stage-shot:nth-child(2) .stage-frame img{object-position:50% 46%}
+.stage-shot:nth-child(3) .stage-frame img{object-position:15% 50%}
+.stage-nav{display:none}
+.stage-dots{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.stage-dot{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:26px;height:26px;margin:0;padding:0;background:transparent;border:0;cursor:pointer}
+.stage-dot span{display:block;width:5px;height:5px;border-radius:999px;background:rgba(17,17,17,.22);transition:width .25s ease,background-color .25s ease}
+.stage-dot:hover span,.stage-dot:focus-visible span{background:rgba(17,17,17,.55)}
+.stage-dot.is-active span{width:16px;background:#111111}
+.stage-count{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.5;font-variant-numeric:tabular-nums}
+.stage-count b{font-weight:600;opacity:1}
+@media (max-width:860px), (max-width:1100px) and (orientation:portrait){
+  .sec-stage{padding:38px 0 34px}
+  .stage-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:0 var(--pad);outline-offset:-2px}
+  .stage-strip::after{content:"";flex:0 0 15%}
+  .stage-strip::-webkit-scrollbar{display:none}
+  .stage-shot{flex:0 0 85%;scroll-snap-align:start;scroll-snap-stop:always}
+  .stage-frame{height:auto;aspect-ratio:4/3}
+  .stage-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage-dot span{transition:none}
+}
 </style>
 <link rel="canonical" href="https://jang-myeongseo.github.io/">
 <link rel="alternate" hreflang="ko" href="https://jang-myeongseo.github.io/">
@@ -485,6 +511,57 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
         <p class="lead" data-en="Jang Myeongseo is a jeongga vocalist and a holder (isuja) of gagok, Korea's National Intangible Cultural Heritage. A graduate of National Gugak High School and the College of Music at Seoul National University, she has built a deep command of the orthodox jeongga tradition — earning Gold Prizes in both the student and general divisions of the Dong-A Gugak Competition, the Grand Prize at the National Jeongga Singing Competition (Minister of Culture, Sports and Tourism Award), and the Grand Prize at the Wolha National Jeongga Singing Competition." data-zh="張名舒是韓國傳統聲樂「正歌」歌唱家，畢業於國立國樂高中與首爾大學 音樂學院 國樂系，並為國家無形遺產 歌曲 履修者。她在東亞國樂比賽學生組與一般組摘下金獎，並榮獲全國正歌競唱大會大獎（文化體育觀光部長官獎）及月下全國正歌競唱大會大獎，奠定正統正歌的深厚底蘊。" data-ja="国立国楽高等学校とソウル大学校音楽大学国楽科を卒業し、国家無形遺産 歌曲 履修者となった正歌の歌い手です。東亜国楽コンクールの学生部・一般部で金賞、全国正歌競唱大会大賞（文化体育観光部長官賞）、月下全国正歌競唱大会大賞を受賞し、正統派正歌の深みを磨いてきました。" data-fr="Jang Myeongseo est chanteuse de jeongga et titulaire (isuja) de gagok, patrimoine culturel immatériel national de la Corée. Diplômée du Lycée national de gugak et de la Faculté de musique de l’Université nationale de Séoul, elle a approfondi la maîtrise de la tradition orthodoxe du jeongga : médailles d’or dans les catégories étudiante et générale du Concours Dong-A de gugak, grand prix du Concours national de chant jeongga (prix du ministre de la Culture, des Sports et du Tourisme) et grand prix du Concours national de chant jeongga Wolha.">국립국악고등학교와 서울대학교 음악대학 국악과를 졸업하고 국가무형유산 가곡 이수자에 오른 정가 가객입니다. 동아국악콩쿠르 학생부·일반부 금상과 전국정가경창대회 대상(문화체육관광부 장관상), 월하전국정가경창대회 대상을 거머쥐며 정통 정가의 깊이를 다져 왔습니다.</p>
         <p class="lead" data-en="Without settling into tradition alone, she has continually explored new forms for the jeongga stage so that it might resonate with today's audiences. She plans and directs her own solo productions — “Pieces of the Moon” (달의 조각), “ON, GO!”, and “The Garden of the Moon” (달의 정원) — while lending her clear, resilient voice to stages and recordings across genres, from Yim Jae-beom's “Himalaya” to Second Moon's “Jinchan” and “7 Voids”." data-zh="她不侷限於傳統，為了讓音樂與當代觀眾產生共鳴，持續嘗試正歌舞台的新形式。她親自策劃並執導個人公演《月的碎片》（달의 조각）、《ON, GO!》、《月之庭園》（달의 정원），同時也在任宰範 (임재범)〈喜馬拉雅〉與 Second Moon (두번째달)〈進饌〉、〈7 Voids〉等跨領域的舞台與唱片中，展現清澈而堅韌的獨特嗓音。" data-ja="伝統にとどまらず、今日の観客と響き合う音楽を届けるため、正歌の舞台に新しい形を探り続けてきました。単独公演《月のかけら》、《ON, GO!》、《月の庭園》を自ら企画・演出する一方、イム・ジェボム（임재범）〈ヒマラヤ〉やSecond Moon（두번째달）〈ジンチャン〉・〈7 Voids〉をはじめ、多彩なジャンルの舞台とアルバムでも、澄んで芯のある声を届けています。" data-fr="Sans se limiter à la tradition, elle explore sans relâche de nouvelles formes de scène pour le jeongga afin qu’il résonne auprès du public d’aujourd’hui. Elle conçoit et met en scène ses propres récitals — « Fragments de lune » (달의 조각), « ON, GO! » et « Le Jardin de la lune » (달의 정원) — tout en prêtant sa voix claire et solide à des scènes et des enregistrements de genres variés, de « Himalaya » de Yim Jae-beom (임재범) à « Jinchan » et « 7 Voids » de Second Moon (두번째달).">전통에 머물지 않고 오늘의 관객과 호흡하는 음악을 전하고자, 정가 무대의 새로운 형식을 꾸준히 시도해 왔습니다. 단독 공연 《달의 조각》, 《ON, GO!》, 《달의 정원》을 직접 기획·연출하는 한편, 임재범 〈히말라야〉와 두번째달 〈진찬〉·〈7 Voids〉를 비롯한 다양한 장르의 무대와 음반에서도 고유의 맑고 단단한 음색을 들려주고 있습니다.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-stage" id="stage" aria-label="무대 사진" data-en-aria="Stage photos" data-zh-aria="舞台照片" data-ja-aria="舞台写真" data-fr-aria="Photos de scène">
+  <div class="wrap">
+    <ul class="stage-strip" id="stage-strip" tabindex="0" aria-label="무대 사진" data-en-aria="Stage photos" data-zh-aria="舞台照片" data-ja-aria="舞台写真" data-fr-aria="Photos de scène">
+      <li class="stage-shot">
+        <figure>
+          <div class="stage-frame">
+            <img src="stage-moon-garden.jpg" width="2000" height="1499" loading="lazy" decoding="async"
+                 alt="꽃과 조명 장치가 놓인 무대에서 노래하는 장명서"
+                 data-en-alt="Jang Myeongseo singing on a stage filled with blossoms and glowing lights"
+                 data-zh-alt="在花與燈光裝置的舞台上歌唱的張名舒"
+                 data-ja-alt="花と光の装置に囲まれた舞台で歌うチャン・ミョンソ"
+                 data-fr-alt="Jang Myeongseo chantant sur une scène couverte de fleurs et de lumières">
+          </div>
+        </figure>
+      </li>
+      <li class="stage-shot">
+        <figure>
+          <div class="stage-frame">
+            <img src="stage-ongo-solo.jpg" width="840" height="661" loading="lazy" decoding="async"
+                 alt="핀 조명 아래 흰 예복을 입고 홀로 선 장명서"
+                 data-en-alt="Jang Myeongseo standing alone in a white gown under a single follow spot"
+                 data-zh-alt="在聚光燈下身穿白色禮服獨自站立的張名舒"
+                 data-ja-alt="ピンスポットの下、白い衣装で一人立つチャン・ミョンソ"
+                 data-fr-alt="Jang Myeongseo seule en robe blanche sous un unique projecteur">
+          </div>
+        </figure>
+      </li>
+      <li class="stage-shot">
+        <figure>
+          <div class="stage-frame">
+            <img src="stage-ongo-ensemble.jpg" width="1443" height="742" loading="lazy" decoding="async"
+                 alt="화이트 의상의 앙상블과 함께 무대에 선 장명서"
+                 data-en-alt="Jang Myeongseo on stage with an ensemble dressed in white"
+                 data-zh-alt="與身穿白色服裝的樂團同台的張名舒"
+                 data-ja-alt="白い衣装のアンサンブルと舞台に立つチャン・ミョンソ"
+                 data-fr-alt="Jang Myeongseo sur scène avec un ensemble tout de blanc">
+          </div>
+        </figure>
+      </li>
+    </ul>
+    <div class="stage-nav">
+      <div class="stage-dots" role="group" aria-label="무대 사진 선택" data-en-aria="Choose a stage photo" data-zh-aria="選擇舞台照片" data-ja-aria="舞台写真を選ぶ" data-fr-aria="Choisir une photo de scène">
+        <button type="button" class="stage-dot is-active" aria-label="1번째 사진 보기" data-en-aria="Show photo 1" data-zh-aria="查看第1張照片" data-ja-aria="1枚目の写真を見る" data-fr-aria="Afficher la photo 1" aria-current="true"><span></span></button>
+        <button type="button" class="stage-dot" aria-label="2번째 사진 보기" data-en-aria="Show photo 2" data-zh-aria="查看第2張照片" data-ja-aria="2枚目の写真を見る" data-fr-aria="Afficher la photo 2"><span></span></button>
+        <button type="button" class="stage-dot" aria-label="3번째 사진 보기" data-en-aria="Show photo 3" data-zh-aria="查看第3張照片" data-ja-aria="3枚目の写真を見る" data-fr-aria="Afficher la photo 3"><span></span></button>
+      </div>
+      <span class="stage-count" aria-hidden="true"><b id="stage-count-num">1</b> / 3</span>
     </div>
   </div>
 </section>
@@ -654,7 +731,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span lang="en">© 2026 TRUEVOICE</span>
-    <a class="foot-dl" href="/Jang-Myeongseo-Press-Photo.jpg" download="Jang-Myeongseo-Press-Photo.jpg" type="image/jpeg"><span data-en="Profile Photo" data-zh="個人照片" data-ja="プロフィール写真" data-fr="Photo de profil">프로필 사진</span><span class="arr" aria-hidden="true">↓</span></a>
   </div>
 </footer>
 
@@ -1008,6 +1084,59 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     });
   });
   updateScrollUI();
+})();
+</script>
+
+<script>
+(function () {
+  var strip = document.getElementById('stage-strip');
+  if (!strip) return;
+  var shots = Array.prototype.slice.call(strip.querySelectorAll('.stage-shot'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.stage-dot'));
+  var num = document.getElementById('stage-count-num');
+  if (!shots.length) return;
+  function offsets() {
+    var base = shots[0].offsetLeft;
+    return shots.map(function (el) { return el.offsetLeft - base; });
+  }
+  function maxScroll() { return Math.max(0, strip.scrollWidth - strip.clientWidth); }
+  function current() {
+    var sl = strip.scrollLeft, offs = offsets(), best = 0, bd = Infinity;
+    for (var i = 0; i < offs.length; i++) {
+      var d = Math.abs(offs[i] - sl);
+      if (d < bd) { bd = d; best = i; }
+    }
+    var mx = maxScroll();
+    if (mx > 0 && sl >= mx - 2) best = offs.length - 1;
+    return best;
+  }
+  function paint(i) {
+    dots.forEach(function (d, k) {
+      d.classList.toggle('is-active', k === i);
+      if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    if (num) num.textContent = String(i + 1);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    var run = function () { ticking = false; paint(current()); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run); else run();
+  }
+  strip.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () {
+      var offs = offsets();
+      var left = Math.min(offs[i], maxScroll());
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { strip.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch (e) { strip.scrollLeft = left; }
+      paint(i);
+    });
+  });
+  paint(current());
 })();
 </script>
 
