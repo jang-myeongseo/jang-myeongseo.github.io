@@ -6,6 +6,14 @@
 <title>장명서 Jang Myeongseo</title>
 <meta name="description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
 <meta name="theme-color" content="#fdfdfc">
+<!-- Google tag (gtag.js, GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-90RYTHLQQB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-90RYTHLQQB');
+</script>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="장명서 Jang Myeongseo">
 <meta property="og:description" content="천 년의 한국 성악을 노래하는 오늘의 목소리">
@@ -750,6 +758,12 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   var scrim = document.getElementById('drawer-scrim');
   var drawerClose = document.getElementById('drawer-close');
   var contactBtn = document.getElementById('contact-btn');
+  // GA4 custom events (2026-12-21): thin guard so the page never throws when the tag is blocked
+  // or gtag is unavailable. Never pass PII (email address, user ids) — only channel/lang/action labels.
+  function epkTrack(name, params) {
+    if (typeof gtag !== 'function') return;
+    try { gtag('event', name, params || {}); } catch (e) {}
+  }
   var navOpen = false;
   function setNav(v) {
     if (!menuBtn || !drawer) return;
@@ -804,9 +818,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
         }
       } else {
         soundAudio.pause();
+        epkTrack('epk_sound_toggle', { action: 'pause' });
       }
     });
-    soundAudio.addEventListener('play', function () { setSoundState(true); });
+    soundAudio.addEventListener('play', function () { setSoundState(true); epkTrack('epk_sound_toggle', { action: 'play' }); });
     soundAudio.addEventListener('pause', function () { setSoundState(false); });
     soundAudio.addEventListener('ended', function () {
       // after 'ended' the element's paused flag is still false, so pause() first: otherwise
@@ -814,6 +829,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       soundAudio.pause();
       try { soundAudio.currentTime = 0; } catch (e) {}
       setSoundState(false);
+      epkTrack('epk_sound_toggle', { action: 'ended' });
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) pauseSound();
@@ -898,8 +914,10 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   var langMenu = document.getElementById('lang-menu');
   var langItems = langMenu ? Array.prototype.slice.call(langMenu.querySelectorAll('[role="menuitemradio"]')) : [];
 
+  var curLang = null;
   function applyLang(lang, writeUrl) {
     if (!META[lang]) lang = 'ko';
+    curLang = lang;
     var m = META[lang];
     var isKo = lang === 'ko';
     root.setAttribute('lang', m.htmlLang);
@@ -985,7 +1003,9 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
     });
     langItems.forEach(function (it, idx) {
       it.addEventListener('click', function () {
-        applyLang(it.getAttribute('data-lang'), true);
+        var chosen = it.getAttribute('data-lang');
+        if (chosen !== curLang) epkTrack('epk_lang_change', { lang: chosen });
+        applyLang(chosen, true);
         setMenu(false, false);
         langBtn.focus();
       });
@@ -1090,6 +1110,26 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       requestScrollUI();
     });
   });
+  // GA4: press-kit PDF downloads + contact/SNS channel clicks (delegated inside #contact; no PII sent)
+  var contactSec = document.getElementById('contact');
+  document.addEventListener('click', function (ev) {
+    if (!contactSec) return;
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || !contactSec.contains(a)) return;
+    var href = a.getAttribute('href') || '';
+    if (/\.pdf($|[?#])/i.test(href)) {
+      epkTrack('epk_press_pdf_click', { lang: (a.getAttribute('hreflang') === 'ko' || /EPK-KR/i.test(href)) ? 'ko' : 'en' });
+    } else if (href.indexOf('mailto:') === 0) {
+      epkTrack('epk_contact_click', { channel: 'email' });
+    } else if (href.indexOf('instagram.com') !== -1) {
+      epkTrack('epk_contact_click', { channel: 'instagram' });
+    } else if (href.indexOf('youtube.com') !== -1) {
+      epkTrack('epk_contact_click', { channel: 'youtube' });
+    } else if (href.indexOf('melon.com') !== -1) {
+      epkTrack('epk_contact_click', { channel: 'melon' });
+    }
+  }, true);
   updateScrollUI();
 })();
 </script>
