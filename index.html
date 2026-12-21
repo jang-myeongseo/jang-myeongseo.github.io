@@ -372,13 +372,11 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   .stage-shot:nth-child(3){order:3}
 }
 .stage-nav{display:none}
-.stage-dots{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.stage-dots{display:flex;align-items:center;gap:2px}
 .stage-dot{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:26px;height:26px;margin:0;padding:0;background:transparent;border:0;cursor:pointer}
 .stage-dot span{display:block;width:5px;height:5px;border-radius:999px;background:rgba(17,17,17,.22);transition:width .25s ease,background-color .25s ease}
 .stage-dot:hover span,.stage-dot:focus-visible span{background:rgba(17,17,17,.55)}
 .stage-dot.is-active span{width:16px;background:#111111}
-.stage-count{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.5;font-variant-numeric:tabular-nums}
-.stage-count b{font-weight:600;opacity:1}
 @media (max-width:860px), (max-width:1100px) and (orientation:portrait){
   .sec-stage{padding:38px 0 34px}
   .stage-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:0 var(--pad);outline-offset:-2px}
@@ -386,7 +384,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   .stage-strip::-webkit-scrollbar{display:none}
   .stage-shot{flex:0 0 85%;scroll-snap-align:start;scroll-snap-stop:always}
   .stage-frame{height:auto;aspect-ratio:4/3}
-  .stage-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .stage-nav{display:flex;align-items:center;justify-content:center;margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .stage-dot span{transition:none}
@@ -569,7 +567,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
         <button type="button" class="stage-dot" aria-label="2번째 사진 보기" data-en-aria="Show photo 2" data-zh-aria="查看第2張照片" data-ja-aria="2枚目の写真を見る" data-fr-aria="Afficher la photo 2"><span></span></button>
         <button type="button" class="stage-dot" aria-label="3번째 사진 보기" data-en-aria="Show photo 3" data-zh-aria="查看第3張照片" data-ja-aria="3枚目の写真を見る" data-fr-aria="Afficher la photo 3"><span></span></button>
       </div>
-      <span class="stage-count" aria-hidden="true"><b id="stage-count-num">1</b> / 3</span>
     </div>
   </div>
 </section>
@@ -1101,7 +1098,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
   if (!strip) return;
   var shots = Array.prototype.slice.call(strip.querySelectorAll('.stage-shot'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('.stage-dot'));
-  var num = document.getElementById('stage-count-num');
   if (!shots.length) return;
   function offsets() {
     var base = shots[0].offsetLeft;
@@ -1123,7 +1119,6 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       d.classList.toggle('is-active', k === i);
       if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
-    if (num) num.textContent = String(i + 1);
   }
   var ticking = false;
   function onScroll() {
