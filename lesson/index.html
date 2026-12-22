@@ -389,15 +389,17 @@ ul,ol{list-style:none}
 .works .wc{margin-top:2px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:#ffffff}
 
 /* verify links */
-.verify{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.16)}
-.verify a{display:flex;flex-direction:column;gap:8px;padding:20px 16px 20px 0;text-decoration:none;border-right:1px solid rgba(255,255,255,.16);color:#ffffff;transition:opacity .18s ease}
-.verify a:last-child{border-right:0;padding-right:0}
+.verify{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.16)}
+.verify a{display:flex;flex-direction:column;gap:8px;padding:20px 16px 20px 0;text-decoration:none;border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);color:#ffffff;transition:opacity .18s ease}
+.verify a:nth-child(2n){border-right:0;padding-right:0;padding-left:16px}
+.verify a:nth-last-child(-n+2){border-bottom:0}
 .verify a:hover{opacity:.7}
 .nl-eyebrow{font-size:12px;font-weight:500;letter-spacing:.02em;color:#ffffff}
 .nl-title{font-size:16px;font-weight:600;line-height:1.45;letter-spacing:-.02em;color:#ffffff}
 @media (max-width:760px){
   .verify{grid-template-columns:minmax(0,1fr)}
-  .verify a{border-right:0;border-bottom:1px solid rgba(255,255,255,.16);padding:16px 0}
+  .verify a,.verify a:nth-child(2n){border-right:0;padding:16px 0}
+  .verify a:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}
   .verify a:last-child{border-bottom:0}
 }
 
@@ -723,6 +725,10 @@ table.cmp td b{font-weight:600}
           <a href="https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%AA%85%EC%84%9C">
             <span class="nl-eyebrow">WIKIPEDIA</span>
             <span class="nl-title">위키백과 · 장명서 인물 정보 →</span>
+          </a>
+          <a href="https://soomgo.com/profile/users/99809" target="_blank" rel="noopener noreferrer">
+            <span class="nl-eyebrow">SOOMGO</span>
+            <span class="nl-title">숨고 · 장명서 정가 레슨 프로필 (리뷰 5.0) →</span>
           </a>
         </nav>
       </div>
