@@ -542,6 +542,35 @@ table.cmp td b{font-weight:600}
 @media (max-width:700px){
   .foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}
 }
+
+/* mobile floating inquiry bar + bottom sheet */
+.float-inquiry{display:none}
+.sheet{display:none;position:fixed;inset:0;z-index:60}
+.sheet.open{display:block}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0e0e;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:20px 20px 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));color:#ffffff}
+.sheet-close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:999px;color:#ffffff;font-family:inherit;font-size:28px;line-height:1;cursor:pointer}
+.sheet-eyebrow{font-size:12px;font-weight:500;letter-spacing:.02em;line-height:1.5;color:#ffffff}
+.sheet-title{margin-top:8px;padding-right:44px;font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:#ffffff}
+.sheet-desc{margin-top:12px;font-size:15px;line-height:1.6;letter-spacing:-.01em;color:#ffffff}
+.tpl-box{margin:16px 0 0;padding:16px;background:#000000;border:1px solid rgba(255,255,255,.18);border-radius:12px;font-family:inherit;font-size:14px;line-height:1.7;letter-spacing:-.01em;color:#ffffff;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet-actions{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.sheet-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
+.sheet-btn.secondary{background:transparent;color:#ffffff;border:1px solid #ffffff}
+.sheet-btn.primary{background:#ffffff;color:#000000;border:1px solid #ffffff}
+@media (hover:hover){
+  .sheet-close:hover{background:rgba(255,255,255,.08)}
+  .sheet-btn.secondary:hover{background:rgba(255,255,255,.08)}
+  .sheet-btn.primary:hover{opacity:.85}
+}
+@media (max-width:768px){
+  .float-inquiry{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(255,255,255,.16);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+  .float-inquiry-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 20px;background:#ffffff;color:#000000;border:1px solid #ffffff;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;cursor:pointer}
+  .site-foot{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media (hover:hover) and (max-width:768px){
+  .float-inquiry-btn:hover{opacity:.85}
+}
 </style>
 </head>
 <body>
@@ -921,5 +950,95 @@ table.cmp td b{font-weight:600}
     </div>
   </div>
 </footer>
+
+<div class="float-inquiry" id="floatInquiry">
+  <button type="button" class="float-inquiry-btn" id="floatInquiryBtn" aria-haspopup="dialog" aria-controls="inquirySheet">레슨 문의하기</button>
+</div>
+
+<div class="sheet" id="inquirySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet-panel">
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">×</button>
+    <p class="sheet-eyebrow">서울 서초구 국립국악고 근처 1:1 대면 레슨</p>
+    <h2 class="sheet-title" id="sheetTitle">레슨 문의 안내</h2>
+    <p class="sheet-desc">아래 항목을 적어 msg131106@gmail.com으로 보내 주시면 가능한 일정과 다음 단계를 안내드립니다.</p>
+    <pre class="tpl-box" id="sheetTemplate">- 학생 학년 (또는 성인):
+- 목적 (입시 / 재학생 교내 실기·교과우수 / 전향 / 취미):
+- 현재 배운 곡·경력:
+- 희망 요일·시간대:
+- 궁금한 점:</pre>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn secondary" id="sheetCopy">양식 복사</button>
+      <a class="sheet-btn primary" id="sheetMail" href="mailto:msg131106@gmail.com?subject=%5B%EC%A0%95%EA%B0%80%20%EB%A0%88%EC%8A%A8%20%EB%AC%B8%EC%9D%98%5D&amp;body=-%20%ED%95%99%EC%83%9D%20%ED%95%99%EB%85%84%20%28%EB%98%90%EB%8A%94%20%EC%84%B1%EC%9D%B8%29%3A%0D%0A-%20%EB%AA%A9%EC%A0%81%20%28%EC%9E%85%EC%8B%9C%20%2F%20%EC%9E%AC%ED%95%99%EC%83%9D%20%EA%B5%90%EB%82%B4%20%EC%8B%A4%EA%B8%B0%C2%B7%EA%B5%90%EA%B3%BC%EC%9A%B0%EC%88%98%20%2F%20%EC%A0%84%ED%96%A5%20%2F%20%EC%B7%A8%EB%AF%B8%29%3A%0D%0A-%20%ED%98%84%EC%9E%AC%20%EB%B0%B0%EC%9A%B4%20%EA%B3%A1%C2%B7%EA%B2%BD%EB%A0%A5%3A%0D%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9A%94%EC%9D%BC%C2%B7%EC%8B%9C%EA%B0%84%EB%8C%80%3A%0D%0A-%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A%0D%0A">메일 앱 열기 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('floatInquiryBtn');
+  var sheet = document.getElementById('inquirySheet');
+  var backdrop = document.getElementById('sheetBackdrop');
+  var closeBtn = document.getElementById('sheetClose');
+  var copyBtn = document.getElementById('sheetCopy');
+  var tpl = document.getElementById('sheetTemplate');
+  var copyTimer = null;
+  if (!bar || !sheet) return;
+  function openSheet(){
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    bar.focus({preventScroll:true});
+  }
+  bar.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Escape' || e.key === 'Esc') && sheet.classList.contains('open')) closeSheet();
+  });
+  function markCopied(){
+    copyBtn.textContent = '복사됨 ✓';
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyBtn.textContent = '양식 복사';
+      copyTimer = null;
+    }, 2000);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  copyBtn.addEventListener('click', function(){
+    var text = tpl ? tpl.textContent : '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied, function(){
+        if (fallbackCopy(text)) markCopied();
+      });
+    } else if (fallbackCopy(text)) {
+      markCopied();
+    }
+  });
+})();
+</script>
 </body>
 </html>
