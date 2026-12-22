@@ -60,3 +60,7 @@
 - [이메일 — msg131106@gmail.com](mailto:msg131106@gmail.com): 공연·협연·행사 섭외, 음원 참여 및 협업 문의
 - [공식 인스타그램 — @aka__ms](https://www.instagram.com/aka__ms/): 공식 소셜 채널
 - [공식 유튜브 — @MyeongSeoJang](https://www.youtube.com/@MyeongSeoJang): 공연·영상 아카이브
+
+## 전체 문서
+
+- [llms-full.txt — 전체 프로필·가이드 통합본](https://jangmyeongseo.com/llms-full.txt): 프로필·학력·수상·공연·음원, 정가 입문 가이드, 국악·정가 1:1 레슨 안내를 한 파일에 담은 AI 검색용 전문
