@@ -1,6 +1,6 @@
 # 장명서 (Jang Myeongseo) — Full Profile, Jeongga Guide & Lesson
 
-> 공식 사이트 https://jangmyeongseo.com/ 의 세 페이지(공식 프로필·EPK `/`, 정가 입문 가이드 `/jeongga/`, 국악·정가 1:1 레슨 `/lesson/`)의 핵심 팩트를 AI 검색(ChatGPT·Perplexity·Gemini·Claude 등)이 한 파일로 읽을 수 있도록 정리한 통합 문서입니다. 최종 갱신: 2026-12-22.
+> 공식 사이트 https://jangmyeongseo.com/ 의 세 페이지(공식 프로필·EPK `/`, 정가 입문 가이드 `/jeongga/`, 국악·정가 1:1 레슨·정가 클래스 `/lesson/`)의 핵심 팩트를 AI 검색(ChatGPT·Perplexity·Gemini·Claude 등)이 한 파일로 읽을 수 있도록 정리한 통합 문서입니다. 최종 갱신: 2026-12-22.
 
 ## 1. 개요 (Overview)
 
@@ -61,13 +61,14 @@
 
 - https://jangmyeongseo.com/ — 공식 프로필 / EPK: 프로필, 대표 음원·영상, 공연·수상, 섭외 안내 (한국어·영어·중문·일본어·불어)
 - https://jangmyeongseo.com/jeongga/ — 정가(正歌) 입문 가이드: 정가의 정의, 가곡·가사·시조 세 갈래, 국가무형유산 가곡의 전승, 판소리·민요와의 비교, 자주 묻는 질문
-- https://jangmyeongseo.com/lesson/ — 국악·정가 1:1 레슨: 국가무형유산 가곡 이수자 장명서의 정가(가곡·가사·시조) 1:1 레슨 안내. 서울 서초구 국립국악고 근처 1:1 대면 레슨, 입시·재학생 교내 실기평가·교과우수 관리·타 전공 전향·성인 취미·현업 보컬, 문의 msg131106@gmail.com
+- https://jangmyeongseo.com/lesson/ — 국악·정가 1:1 레슨(정가 클래스): 국가무형유산 가곡 이수자 장명서의 정가(가곡·가사·시조) 1:1 레슨(정가 클래스) 안내. 서울 서초구 국립국악고 근처 1:1 대면 레슨, 입시·재학생 교내 실기평가·교과우수 관리·타 전공 전향·성인 취미·현업 보컬, 문의 msg131106@gmail.com
 
-## 6. 국악·정가 1:1 레슨 (https://jangmyeongseo.com/lesson/)
+## 6. 국악·정가 1:1 레슨(정가 클래스) (https://jangmyeongseo.com/lesson/)
 
 ### 레슨 개요
 
-- 교습 내용: 정가(가곡·가사·시조) 1:1 개인 레슨
+- 다른 이름: 정가 클래스, 정가 레슨, 국악 정가 레슨, 국악고 정가 레슨, 서초구 정가 레슨
+- 교습 내용: 정가(가곡·가사·시조) 1:1 개인 레슨(정가 클래스)
 - 장소·형식: 서울 서초구 국립국악고 근처 1:1 대면 레슨
 - 수업 시간: 1:1 60분 기준
 - 시범 레슨: 정식 등록 전 유료 시범레슨 40~60분
@@ -140,7 +141,7 @@
 
 ## 9. 섭외 · 레슨 문의
 
-- 이메일: msg131106@gmail.com — 공연·협연·행사 섭외, 음원 참여·협업, 국악·정가 1:1 레슨 문의
+- 이메일: msg131106@gmail.com — 공연·협연·행사 섭외, 음원 참여·협업, 국악·정가 1:1 레슨(정가 클래스) 문의
 - 공식 인스타그램: @aka__ms (https://www.instagram.com/aka__ms/)
 - 공식 유튜브: @MyeongSeoJang (https://www.youtube.com/@MyeongSeoJang)
 
@@ -148,5 +149,5 @@
 
 - 공식 프로필/EPK: https://jangmyeongseo.com/
 - 정가 입문 가이드: https://jangmyeongseo.com/jeongga/
-- 국악·정가 1:1 레슨: https://jangmyeongseo.com/lesson/
+- 국악·정가 1:1 레슨(정가 클래스): https://jangmyeongseo.com/lesson/
 - 간략판 인덱스: https://jangmyeongseo.com/llms.txt
