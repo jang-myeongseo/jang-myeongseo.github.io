@@ -279,24 +279,21 @@ ul,ol{list-style:none}
 .table-wrap{margin-top:34px;border-top:1px solid var(--ink);overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.cmp{width:100%;border-collapse:collapse;text-align:left}
 table.cmp caption{caption-side:top;text-align:left;padding:12px 0 0;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--muted)}
-table.cmp th,table.cmp td{padding:16px 14px 16px 0;vertical-align:top;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.66;letter-spacing:-.006em}
-table.cmp thead th{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted);padding-top:15px;padding-bottom:13px;white-space:nowrap}
-table.cmp tbody th[scope="row"]{width:84px;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;padding-top:18px}
+table.cmp th,table.cmp td{padding:14px 14px 14px 0;vertical-align:top;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.6;letter-spacing:-.006em}
+table.cmp thead th{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink);padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.cmp tbody th[scope="row"]{width:76px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:15px}
 table.cmp td:last-child,table.cmp thead th:last-child{padding-right:0}
 table.cmp th.col-key{color:var(--ink)}
 table.cmp td b{font-weight:600}
-@media (max-width:760px){
-  table.cmp{display:block;width:100%;max-width:100%}
-  table.cmp thead{display:none}
-  table.cmp tbody{display:block;width:100%}
-  table.cmp caption{display:block;width:100%;max-width:none;text-align:left;padding:12px 0 0;white-space:normal}
-  table.cmp tr{display:block;width:100%;padding:20px 0 14px;border-bottom:1px solid var(--line)}
-  table.cmp tbody th[scope="row"],table.cmp tbody th{display:block;width:100%;white-space:normal;padding:0 0 10px;font-size:15px;letter-spacing:-.01em;border:0}
-  table.cmp td{display:block;position:relative;width:100%;padding:0 0 9px 82px;border:0;font-size:14.5px;line-height:1.68;text-align:left}
-  table.cmp td::before{content:attr(data-label);position:absolute;left:0;top:2px;width:72px;font-size:11px;font-weight:600;line-height:1.68;letter-spacing:.05em;color:var(--muted)}
-  table.cmp td:last-child{padding-bottom:0}
-  .table-wrap{margin-top:28px}
-  .tbl-note{display:block;width:100%;max-width:none}
+@media (max-width:620px){
+  .table-wrap{margin-top:26px}
+  table.cmp{table-layout:fixed;width:100%}
+  table.cmp caption{padding:11px 0 0;font-size:11.5px;letter-spacing:.1em}
+  table.cmp thead th{font-size:11.5px;letter-spacing:.01em;padding:10px 5px 9px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+  table.cmp thead th:first-child{width:42px;font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+  table.cmp tbody th[scope="row"]{width:42px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:var(--muted);padding:11px 5px 11px 0;white-space:nowrap;vertical-align:top}
+  table.cmp td{padding:11px 5px 11px 0;font-size:clamp(10.5px,3.2vw,12.5px);line-height:1.5;letter-spacing:-.03em;white-space:nowrap}
+  .tbl-note{font-size:12.5px;line-height:1.68}
 }
 .tbl-note{margin-top:14px;font-size:13px;line-height:1.7;color:var(--muted)}
 
@@ -448,39 +445,39 @@ table.cmp td b{font-weight:600}
             </thead>
             <tbody>
               <tr>
-                <th scope="row">계통·향유층</th>
-                <td data-label="정가">정악(正樂) 계통. 조선시대 왕실과 사대부·양반, 조선 후기 중인 가객과 풍류방이 즐겼어요</td>
-                <td data-label="판소리">민속악 계통. 조선 후기 장터와 마당의 광대·서민층이 부르던 노래</td>
-                <td data-label="민요">민속악 계통. 백성과 지역 공동체가 살아가며 불러 온 노래</td>
+                <th scope="row">계통</th>
+                <td data-label="정가">정악(궁중·풍류)</td>
+                <td data-label="판소리">민속악(장터·마당)</td>
+                <td data-label="민요">민속악(생활·지역)</td>
               </tr>
               <tr>
                 <th scope="row">노랫말</th>
-                <td data-label="정가">시조시, 가사(歌辭) 같은 정형의 서정 문학. 가곡은 대여음·1장~5장 다섯 장으로 불러요</td>
-                <td data-label="판소리">긴 이야기(소설적 서사). 창과 아니리를 번갈아 가며 펼쳐요</td>
-                <td data-label="민요">생활·노동·놀이의 노랫말. 후렴이 붙는 경우가 흔해요</td>
+                <td data-label="정가">시조시·가사(서정)</td>
+                <td data-label="판소리">긴 이야기(서사)</td>
+                <td data-label="민요">생활·노동·놀이</td>
               </tr>
               <tr>
-                <th scope="row">표현·연기</th>
-                <td data-label="정가">감정을 앞세우기보다 절제와 여백으로 시구를 곱씹게 해요. 한 사람이 앉아 차분하게 노래해요</td>
-                <td data-label="판소리">극적 몰입과 해학·비장. 소리꾼 한 사람이 창·아니리·몸짓으로 이야기를 펼쳐요</td>
-                <td data-label="민요">흥과 한, 즉흥과 어울림. 여럿이 메기고 받으며 함께 즐겨요</td>
+                <th scope="row">표현</th>
+                <td data-label="정가">절제와 여백</td>
+                <td data-label="판소리">극적 연기·해학</td>
+                <td data-label="민요">흥과 어울림</td>
               </tr>
               <tr>
-                <th scope="row">발성·호흡</th>
-                <td data-label="정가">숨을 길게 고르며 모음을 길게 늘이고 꺾고 흔들어 섬세한 표정을 만들어요. 여창가곡·가사·시조에서는 속청(가성)을 섞어요</td>
-                <td data-label="판소리">쩌렁쩌렁한 통성으로 높고 낮은 소리를 넘나들며, 북 장단에 기대어 긴 호흡을 이어 가요</td>
-                <td data-label="민요">편안한 육성으로 지역의 말투와 억양을 살려 부르는 경우가 많아요</td>
+                <th scope="row">발성</th>
+                <td data-label="정가">긴 호흡·속청</td>
+                <td data-label="판소리">굵은 통성</td>
+                <td data-label="민요">소박한 육성</td>
               </tr>
               <tr>
                 <th scope="row">반주</th>
-                <td data-label="정가">거문고·가야금·해금·대금·단소·장구 같은 관현악 반주에 맞춰 노래해요</td>
-                <td data-label="판소리">고수의 북 반주에 맞춰 노래해요</td>
-                <td data-label="민요">주로 반주 없이 부르거나, 북·징·장구의 가벼운 반주에 맞춰요</td>
+                <td data-label="정가">관현악</td>
+                <td data-label="판소리">고수의 북</td>
+                <td data-label="민요">장구·무반주</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="tbl-note">정가는 범패(불교 의식 음악), 판소리와 함께 한국 전통 성악의 큰 줄기예요. 오늘날에는 ‘정가’라는 이름 아래 가곡·가사·시조 세 갈래를 함께 부릅니다.</p>
+        <p class="tbl-note">정가는 범패(불교 의식 음악), 판소리와 함께 한국 전통 성악의 큰 줄기예요. 오늘날에는 ‘정가’라는 이름 아래 가곡·가사·시조 세 갈래를 함께 부릅니다. 정가는 궁중 연향과 사대부·양반의 풍류방, 조선 후기 중인 가객이 이어 왔고, 판소리는 창과 아니리를 번갈아 가며 고수의 북장단에 맞춰, 민요는 여럿이 메기고 받으며 함께 즐깁니다.</p>
       </div>
     </div>
   </section>
@@ -503,38 +500,38 @@ table.cmp td b{font-weight:600}
             <tbody>
               <tr>
                 <th scope="row">노랫말</th>
-                <td data-label="가곡">시조시 한 편을 그대로 노랫말로 삼아요</td>
-                <td data-label="가사">시조보다 길고 자유로운 사설을 여러 절로 나누어 불러요</td>
-                <td data-label="시조">짧은 시조시(초장·중장·종장)를 노랫말로 삼아요</td>
+                <td data-label="가곡">시조시</td>
+                <td data-label="가사">긴 자유 사설</td>
+                <td data-label="시조">짧은 시조시</td>
               </tr>
               <tr>
-                <th scope="row">형식·장 구성</th>
-                <td data-label="가곡">대여음·1장·2장·3장·중여음·4장·5장의 다섯 장. 남창 26곡과 여창 15곡, 모두 41곡이 전해져요</td>
-                <td data-label="가사">여러 절로 이어지는 유절 형식. 오늘날 12곡이 전해져 ‘십이가사(十二歌詞)’라고도 해요</td>
-                <td data-label="시조">초장·중장·종장 세 장. 평시조·지름시조·사설시조 등이 있어요</td>
+                <th scope="row">구성</th>
+                <td data-label="가곡">5장 (41곡)</td>
+                <td data-label="가사">여러 절 (12곡)</td>
+                <td data-label="시조">3장 (초·중·종)</td>
               </tr>
               <tr>
                 <th scope="row">반주</th>
-                <td data-label="가곡">거문고·가야금·해금·대금·단소·장구의 관현악 반주에 맞춰요</td>
-                <td data-label="가사">장구와 대금(젓대) 반주에 맞추거나, 때로는 반주 없이 불러요</td>
-                <td data-label="시조">장구 장단에 맞춰 노래해요</td>
+                <td data-label="가곡">관현악(줄풍류)</td>
+                <td data-label="가사">장구·대금</td>
+                <td data-label="시조">장구</td>
               </tr>
               <tr>
-                <th scope="row">장단·선율</th>
-                <td data-label="가곡">우조와 계면조의 선율을 장구·관현악 장단 위에 느리고 길게 펼쳐요. 여창은 속청(가성)을 섞어 섬세하게 불러요</td>
-                <td data-label="가사">장구 장단에 맞춰 사연을 풀어 가는, 낭송에 가까운 선율이에요</td>
-                <td data-label="시조">장구 장단을 바탕으로 노래 스스로 선율을 이끌어요. 서울 중심의 경제(京制)를 비롯해 완제·영제·내포제 유파가 있지요</td>
+                <th scope="row">장단</th>
+                <td data-label="가곡">16박 장단</td>
+                <td data-label="가사">도드리·5박</td>
+                <td data-label="시조">5·8박 장단</td>
               </tr>
               <tr>
-                <th scope="row">분위기</th>
-                <td data-label="가곡">절제와 여백이 살아 있는 격식 있는 정악. ‘만년장환지곡(萬年長歡之曲)’, ‘삭대엽(數大葉)’이라고도 불러요</td>
-                <td data-label="가사">사연을 길게 풀어 가는 서정적이면서도 이야기성이 짙은 노래예요</td>
-                <td data-label="시조">짧고 담백하게 시의 뜻을 곱씹는 결. ‘시조창(時調唱)’이라고도 부르며 오늘날에도 전국 곳곳에서 전승되고 있어요</td>
+                <th scope="row">결</th>
+                <td data-label="가곡">격식·장중</td>
+                <td data-label="가사">담백·서사적</td>
+                <td data-label="시조">소박·대중적</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="tbl-note">가곡(歌曲)은 1969년 11월 11일 국가무형유산(당시 중요무형문화재 제30호)으로 지정되었고, 가사(歌詞)는 1971년 국가무형유산(제41호)으로 지정되었어요. 가곡은 2010년 ‘유네스코 인류무형문화유산 대표목록’에 이름을 올렸습니다.</p>
+        <p class="tbl-note">가곡(歌曲)은 1969년 11월 11일 국가무형유산(당시 중요무형문화재 제30호)으로 지정되었고, 가사(歌詞)는 1971년 국가무형유산(제41호)으로 지정되었어요. 가곡은 2010년 ‘유네스코 인류무형문화유산 대표목록’에 이름을 올렸습니다. 가곡은 남창 26곡·여창 15곡을 합쳐 41곡, 가사는 12곡(십이가사)이 전해지며, 시조는 평시조·지름시조·사설시조로 나뉘고 경제(京制)·완제·영제·내포제 유파가 있어요. 가곡은 우조·계면조의 선율을 16박 장단(편 계열은 10박 편장단)에 얹고, 가사는 곡에 따라 도드리장단(6박)이나 5박 장단, 시조는 5박·8박 장단을 씁니다.</p>
       </div>
     </div>
   </section>
