@@ -276,26 +276,28 @@ ul,ol{list-style:none}
 }
 
 /* tables */
-.table-wrap{margin-top:34px;border-top:1px solid var(--ink);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap{margin-top:36px;border-top:1px solid var(--ink);overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.cmp{width:100%;border-collapse:collapse;text-align:left}
-table.cmp caption{caption-side:top;text-align:left;padding:12px 0 0;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--muted)}
+table.cmp caption{caption-side:top;text-align:left;padding:14px 0 14px;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--muted)}
 table.cmp th,table.cmp td{padding:14px 14px 14px 0;vertical-align:top;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.6;letter-spacing:-.006em}
 table.cmp thead th{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink);padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.cmp tbody th[scope="row"]{width:76px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:15px}
 table.cmp td:last-child,table.cmp thead th:last-child{padding-right:0}
 table.cmp th.col-key{color:var(--ink)}
 table.cmp td b{font-weight:600}
+.tbl-note{margin:24px 0 28px;font-size:13px;line-height:1.7;color:var(--muted)}
+.prose p.tbl-note{margin:24px 0 28px}
 @media (max-width:620px){
-  .table-wrap{margin-top:26px}
+  .table-wrap{margin-top:30px}
   table.cmp{table-layout:fixed;width:100%}
-  table.cmp caption{padding:11px 0 0;font-size:11.5px;letter-spacing:.1em}
+  table.cmp caption{padding:12px 0 12px;font-size:11.5px;letter-spacing:.1em}
   table.cmp thead th{font-size:11.5px;letter-spacing:.01em;padding:10px 5px 9px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
   table.cmp thead th:first-child{width:42px;font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
   table.cmp tbody th[scope="row"]{width:42px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:var(--muted);padding:11px 5px 11px 0;white-space:nowrap;vertical-align:top}
   table.cmp td{padding:11px 5px 11px 0;font-size:clamp(10.5px,3.2vw,12.5px);line-height:1.5;letter-spacing:-.03em;white-space:nowrap}
-  .tbl-note{font-size:12.5px;line-height:1.68}
+  .tbl-note{margin:22px 0 26px;font-size:12.5px;line-height:1.68}
+  .prose p.tbl-note{margin:22px 0 26px}
 }
-.tbl-note{margin-top:14px;font-size:13px;line-height:1.7;color:var(--muted)}
 
 /* holders */
 .holders{margin:26px 0 4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft)}
