@@ -388,20 +388,23 @@ ul,ol{list-style:none}
 .works .wt{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.45;color:#ffffff}
 .works .wc{margin-top:2px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:#ffffff}
 
-/* verify links */
-.verify{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.16)}
-.verify a{display:flex;flex-direction:column;gap:8px;padding:20px 16px 20px 0;text-decoration:none;border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);color:#ffffff;transition:opacity .18s ease}
-.verify a:nth-child(2n){border-right:0;padding-right:0;padding-left:16px}
-.verify a:nth-last-child(-n+2){border-bottom:0}
-.verify a:hover{opacity:.7}
-.nl-eyebrow{font-size:12px;font-weight:500;letter-spacing:.02em;color:#ffffff}
-.nl-title{font-size:16px;font-weight:600;line-height:1.45;letter-spacing:-.02em;color:#ffffff}
-@media (max-width:760px){
-  .verify{grid-template-columns:minmax(0,1fr)}
-  .verify a,.verify a:nth-child(2n){border-right:0;padding:16px 0}
-  .verify a:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}
-  .verify a:last-child{border-bottom:0}
-}
+/* photo gallery (profile & stage) */
+.gallery{margin-top:40px;min-width:0}
+.gallery-track{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;background:var(--surface);border:1px solid var(--line)}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
+.gallery-slide{flex:0 0 100%;min-width:100%;width:100%;height:clamp(280px,68vw,560px);scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative}
+.gallery-slide picture{display:block;width:100%;height:100%}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.gs-profile img{object-position:50% 16%}
+.gs-moon img{object-position:50% 45%}
+.gs-ongo img{object-position:50% 50%}
+.gs-jinchan img{object-position:50% 30%}
+.gallery-dots{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:6px}
+.gallery-dot{appearance:none;-webkit-appearance:none;display:block;width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.gallery-dot::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(255,255,255,.32);transition:background .18s ease,transform .18s ease}
+.gallery-dot:hover::after{background:rgba(255,255,255,.7)}
+.gallery-dot.is-active::after{background:#ffffff;transform:scale(1.3)}
 
 /* 03 tracks */
 .tracks-main{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.32);border-left:1px solid rgba(255,255,255,.16)}
@@ -619,7 +622,7 @@ table.cmp td b{font-weight:600}
     <nav class="toc" aria-label="레슨 안내 차례">
       <a href="#stakes"><span class="n">01</span><span class="t">정가 입시의 판가름은 실기</span></a>
       <a href="#teacher"><span class="n">02</span><span class="t">강사 소개</span></a>
-      <a href="#tracks"><span class="n">03</span><span class="t">목표별 트랙</span></a>
+      <a href="#tracks"><span class="n">03</span><span class="t">입시 목표별 레슨 커리큘럼</span></a>
       <a href="#method"><span class="n">04</span><span class="t">수업 방법</span></a>
       <a href="#start"><span class="n">05</span><span class="t">시범레슨·상담</span></a>
       <a href="#faq"><span class="n">06</span><span class="t">자주 묻는 질문</span></a>
@@ -700,24 +703,40 @@ table.cmp td b{font-weight:600}
           <li><span class="y">2022</span><div><p class="wt">임재범 〈히말라야〉</p><p class="wc">《Seven,》 수록곡 피처링</p></div></li>
         </ul>
 
-        <nav class="verify" aria-label="이력 확인 링크">
-          <a href="https://jangmyeongseo.com/">
-            <span class="nl-eyebrow">OFFICIAL SITE</span>
-            <span class="nl-title">장명서 공식 프로필 · 음원·공연 보기 →</span>
-          </a>
-          <a href="https://jangmyeongseo.com/jeongga/">
-            <span class="nl-eyebrow">JEONGGA GUIDE</span>
-            <span class="nl-title">정가가 궁금하다면 · 정가 입문 가이드 →</span>
-          </a>
-          <a href="https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%AA%85%EC%84%9C">
-            <span class="nl-eyebrow">WIKIPEDIA</span>
-            <span class="nl-title">위키백과 · 장명서 인물 정보 →</span>
-          </a>
-          <a href="https://soomgo.com/profile/users/99809" target="_blank" rel="noopener noreferrer">
-            <span class="nl-eyebrow">SOOMGO</span>
-            <span class="nl-title">숨고 · 장명서 정가 레슨 프로필 (리뷰 5.0) →</span>
-          </a>
-        </nav>
+        <div class="gallery" aria-roledescription="carousel" aria-label="장명서 프로필과 무대 사진">
+          <div class="gallery-track" id="galleryTrack" tabindex="0" role="group" aria-label="사진 4장 — 좌우로 넘겨 보기">
+            <figure class="gallery-slide gs-profile" aria-label="1 / 4">
+              <picture>
+                <source type="image/webp" srcset="../profile-640.webp 640w, ../profile-960.webp 960w, ../profile-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1000px">
+                <img src="../profile.jpg" width="2000" height="3000" decoding="async" alt="꽃 장식을 하고 검은 한복을 입고 서 있는 장명서의 프로필 사진">
+              </picture>
+            </figure>
+            <figure class="gallery-slide gs-moon" aria-label="2 / 4">
+              <picture>
+                <source type="image/webp" srcset="../stage-moon-garden-640.webp 640w, ../stage-moon-garden-1024.webp 1024w, ../stage-moon-garden-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1000px">
+                <img src="../stage-moon-garden.jpg" width="2000" height="1499" decoding="async" alt="꽃과 조명 장치가 놓인 무대에서 노래하는 장명서">
+              </picture>
+            </figure>
+            <figure class="gallery-slide gs-ongo" aria-label="3 / 4">
+              <picture>
+                <source type="image/webp" srcset="../stage-ongo-solo-640.webp 640w, ../stage-ongo-solo-840.webp 840w" sizes="(max-width: 1080px) 100vw, 1000px">
+                <img src="../stage-ongo-solo.jpg" width="840" height="661" decoding="async" alt="핀 조명 아래 흰 예복을 입고 홀로 선 장명서">
+              </picture>
+            </figure>
+            <figure class="gallery-slide gs-jinchan" aria-label="4 / 4">
+              <picture>
+                <source type="image/webp" srcset="../stage-jinchan-band-640.webp 640w, ../stage-jinchan-band-1024.webp 1024w" sizes="(max-width: 1080px) 100vw, 1000px">
+                <img src="../stage-jinchan-band.jpg" width="1600" height="1200" decoding="async" alt="검은 두루마기 차림으로 어쿠스틱 기타와 베이스 연주자와 함께 무대에서 노래하는 장명서">
+              </picture>
+            </figure>
+          </div>
+          <div class="gallery-dots" role="group" aria-label="사진 선택">
+            <button type="button" class="gallery-dot is-active" aria-label="1번째 사진 — 프로필" aria-current="true"></button>
+            <button type="button" class="gallery-dot" aria-label="2번째 사진 — 정가발표회 달의 정원"></button>
+            <button type="button" class="gallery-dot" aria-label="3번째 사진 — 단독 공연 ON, GO!"></button>
+            <button type="button" class="gallery-dot" aria-label="4번째 사진 — 두번째달 진찬"></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -726,17 +745,17 @@ table.cmp td b{font-weight:600}
     <div class="wrap sec-grid">
       <header class="sec-label">
         <span class="idx">03</span>
-        <h2 id="h-tracks">목표별 트랙 &amp; 2027 학교별 실기</h2>
+        <h2 id="h-tracks">입시 목표별 레슨 커리큘럼 &amp; 2027 학교별 실기</h2>
       </header>
       <div class="sec-body">
-        <p class="lead">지원할 곳과 전형을 먼저 확인하고 곡을 고릅니다.</p>
+        <p class="lead">학생의 목표와 상황에 맞는 레슨 관리가 필요합니다.</p>
 
         <ul class="tracks-main" aria-label="주요 트랙">
           <li>
             <span class="track-tag">TRACK A · 입시</span>
             <h3 class="track-title">국악중·고 · 서울대·한예종 입시</h3>
             <p class="track-sub">국악중·고 · 서울대·한예종 등 음대 국악과</p>
-            <p class="track-desc">지정곡을 무반주·암보로 3분 안에 부르고, 학교별 전형에 맞춰 초견시창·구술까지 준비합니다.</p>
+            <p class="track-desc">학교별 입시 전형에 맞춘 지정곡의 탁월한 실기 준비가 필요한 학생</p>
             <p class="chips"><span>지정곡</span><span>초견시창</span><span>정간보</span><span>구술면접</span></p>
           </li>
           <li>
@@ -1031,6 +1050,46 @@ table.cmp td b{font-weight:600}
       markCopied();
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var track = document.getElementById('galleryTrack');
+  if (!track) return;
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.gallery-slide'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.gallery-dot'));
+  if (!slides.length) return;
+  var raf = null;
+  function current(){
+    var w = track.clientWidth || 1;
+    var i = Math.round(track.scrollLeft / w);
+    return Math.max(0, Math.min(slides.length - 1, i));
+  }
+  function sync(){
+    var i = current();
+    dots.forEach(function(d, j){
+      var on = j === i;
+      d.classList.toggle('is-active', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function go(i){
+    if (i < 0) i = 0;
+    if (i > slides.length - 1) i = slides.length - 1;
+    track.scrollTo({left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth'});
+  }
+  track.addEventListener('scroll', function(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){ raf = null; sync(); });
+  }, {passive: true});
+  dots.forEach(function(d, i){
+    d.addEventListener('click', function(){ go(i); });
+  });
+  track.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  sync();
 })();
 </script>
 </body>
