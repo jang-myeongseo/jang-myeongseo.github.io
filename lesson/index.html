@@ -267,11 +267,7 @@ ul,ol{list-style:none}
 .site-head{position:sticky;top:0;z-index:50;background:rgba(253,253,252,.86);backdrop-filter:saturate(1.25) blur(16px);-webkit-backdrop-filter:saturate(1.25) blur(16px);border-bottom:1px solid transparent;transition:background-color .22s ease,border-color .22s ease}
 .site-head.is-scrolled{background:rgba(253,253,252,.93);border-bottom-color:var(--line)}
 .head-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:52px}
-.back{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.06em;color:#111111;text-decoration:none;transition:opacity .18s ease}
-.back:hover{opacity:.55}
-.back .arw{font-size:13px;letter-spacing:0;line-height:1;transition:transform .18s ease}
-.back:hover .arw{transform:translateX(-2px)}
-.head-tag{justify-self:end;font-size:12px;font-weight:500;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
+.head-tag{justify-self:start;font-size:13px;font-weight:600;letter-spacing:-.01em;color:#111111;white-space:nowrap}
 .sec-nav{justify-self:center;min-width:0}
 .sec-tabs{position:relative;display:flex;align-items:center;gap:2px;white-space:nowrap}
 .sec-tab{position:relative;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:980px;font-size:13.5px;font-weight:500;letter-spacing:-.01em;line-height:1;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .18s ease,background-color .18s ease}
@@ -288,9 +284,8 @@ ul,ol{list-style:none}
 @media (max-width:899px){
   :root{--head-h:85px}
   .head-inner{display:flex;flex-wrap:wrap;height:auto;gap:0 16px}
-  .back{order:1;height:44px}
-  .head-tag{order:2;margin-left:auto}
-  .sec-nav{order:3;flex:1 0 100%;margin:0 calc(var(--pad) * -1)}
+  .head-tag{order:1;display:inline-flex;align-items:center;height:44px}
+  .sec-nav{order:2;flex:1 0 100%;margin:0 calc(var(--pad) * -1)}
   .sec-tabs{overflow-x:auto;overflow-y:hidden;padding:0 calc(var(--pad) + 6px) 2px calc(var(--pad) - 11px);gap:0;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%)}
   .sec-tabs::-webkit-scrollbar{display:none}
   .sec-tab{height:38px;padding:0 11px;font-size:14px}
@@ -375,9 +370,6 @@ ul,ol{list-style:none}
   .toc a{padding:18px 16px 18px 0;border-bottom:1px solid rgba(17,17,17,.11)}
   .toc a:nth-child(3n){border-right:0}
   .toc a:nth-last-child(-n+3){border-bottom:0}
-}
-@media (max-width:340px){
-  .head-tag{display:none}
 }
 @media (max-width:620px){
   .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -681,7 +673,7 @@ table.cmp td b{font-weight:600}
 
 <header class="site-head" id="siteHead">
   <div class="wrap head-inner">
-    <a class="back" href="https://jangmyeongseo.com/" aria-label="장명서 공식 EPK 홈으로 돌아가기"><span class="arw" aria-hidden="true">←</span>JANGMYEONGSEO.COM</a>
+    <span class="head-tag" lang="ko">장명서 정가 레슨</span>
     <nav class="sec-nav" aria-label="레슨 안내 섹션 바로가기">
       <div class="sec-tabs" id="secTabs">
         <a class="sec-tab" href="#stakes" data-sec="stakes"><span class="tab-n" aria-hidden="true">01</span>입시</a>
@@ -693,7 +685,6 @@ table.cmp td b{font-weight:600}
         <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
       </div>
     </nav>
-    <span class="head-tag" lang="ko">장명서 정가 레슨</span>
   </div>
   <div class="read-progress" aria-hidden="true"><span class="read-progress-bar" id="readProgress"></span></div>
 </header>
