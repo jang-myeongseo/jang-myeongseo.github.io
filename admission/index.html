@@ -286,6 +286,12 @@ ul,ol{list-style:none}
 .flow-ic svg{display:block;width:32px;height:32px}
 .flow-t{font-size:18px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#111111}
 .flow-d{margin-top:5px;font-size:15.5px;line-height:1.72;letter-spacing:-.01em;color:var(--sub)}
+.scan{margin-top:36px;border-top:1px solid var(--line)}
+.scan li{padding:20px 0;border-bottom:1px solid var(--line)}
+.scan-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.scan-k{font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:#111111}
+.scan-tag{padding:2px 9px;border-radius:980px;background:rgba(19,56,45,.07);font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:var(--green)}
+.scan-d{margin-top:6px;font-size:15.5px;line-height:1.72;letter-spacing:-.01em;color:var(--sub)}
 .body-p{margin-top:28px;font-size:17px;line-height:1.8;letter-spacing:-.015em;color:var(--body)}
 .body-p + .body-p{margin-top:16px}
 .link-line{margin-top:32px;font-size:16.5px;line-height:1.75;letter-spacing:-.015em;color:var(--body)}
@@ -366,7 +372,7 @@ ul,ol{list-style:none}
         <a class="sec-tab" href="#people" data-sec="people"><span class="tab-n" aria-hidden="true">01</span>인원·비율</a>
         <a class="sec-tab" href="#schedule" data-sec="schedule"><span class="tab-n" aria-hidden="true">02</span>입시 일정</a>
         <a class="sec-tab" href="#songs" data-sec="songs"><span class="tab-n" aria-hidden="true">03</span>시험 방식</a>
-        <a class="sec-tab" href="#sichang" data-sec="sichang"><span class="tab-n" aria-hidden="true">04</span>시창·청음</a>
+        <a class="sec-tab" href="#sichang" data-sec="sichang"><span class="tab-n" aria-hidden="true">04</span>초견시창·교재</a>
         <a class="sec-tab" href="#faq" data-sec="faq"><span class="tab-n" aria-hidden="true">05</span>FAQ</a>
         <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
       </div>
@@ -565,11 +571,22 @@ ul,ol{list-style:none}
     <div class="wrap">
       <header class="sec-head">
         <span class="idx">04</span>
-        <h2 id="h-sichang">국악 악보 읽고 듣기 (시창·청음)</h2>
+        <h2 id="h-sichang">초견시창과 『대마루』 교재</h2>
       </header>
-      <p class="lead">서울대 국악과 정가(성악) 실기 3과목(① 초견시창 · ② 가사 지정곡 · ③ 가곡 지정곡) 중 초견시창은 국악중·국악고엔 없는 유일한 시창 평가입니다. 가사·가곡은 미리 외워 갈 수 있지만, 초견시창은 그 자리에서 처음 보는 악보를 바로 불러야 해 변별력이 크게 갈립니다.</p>
-      <p class="gloss">청음은 들려주는 음을 악보에 적는 평가이며, 국악중·국악고 성악(정가)에서는 시창·청음을 따로 평가하지 않습니다.</p>
-      <p class="body-p">『대마루 108』은 한 박에 한 음에서 두세 음으로, 쉬운 음정에서 어려운 음정으로 넘어가는 기초 교재입니다. 『대마루 66』은 음을 흔들고 꺾고 미는 시김새를 익히는 심화 교재입니다. 국립국악중 필수곡과 국립국악고 가곡 지정곡이 이 교재에서 나옵니다.</p>
+      <ul class="scan">
+        <li>
+          <div class="scan-h"><strong class="scan-k">초견시창</strong><span class="scan-tag">서울대만 평가</span></div>
+          <p class="scan-d">가사·가곡은 미리 외워 가지만, 초견시창은 그 자리에서 처음 보는 악보를 바로 불러야 해 변별력이 크게 갈립니다.</p>
+        </li>
+        <li>
+          <div class="scan-h"><strong class="scan-k">청음</strong><span class="scan-tag">정가 입시 미평가</span></div>
+          <p class="scan-d">들려주는 음을 악보에 적는 평가입니다. 국악중·국악고·서울대 성악(정가)에서는 따로 보지 않습니다.</p>
+        </li>
+        <li>
+          <div class="scan-h"><strong class="scan-k">『대마루 108 · 66』</strong><span class="scan-tag">국악중·국악고 출제 교재</span></div>
+          <p class="scan-d">『대마루 108』(기초)과 『대마루 66』(심화) 두 권에서 국악중 필수곡과 국악고 가곡 지정곡이 나옵니다.</p>
+        </li>
+      </ul>
       <p class="link-line">시창은 소리를 직접 들어야 늡니다. <a href="/lesson/">장명서 정가 레슨 보기 →</a></p>
     </div>
   </section>
