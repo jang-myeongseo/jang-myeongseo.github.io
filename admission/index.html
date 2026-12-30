@@ -132,10 +132,10 @@
     },
     {
       "@type": "Question",
-      "name": "학비와 기숙사는 얼마나 드나요?",
+      "name": "정가와 판소리·민요는 뭐가 다른가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "입학금과 수업료는 없습니다. 국립국악고엔 기숙사가 있고, 급식·방과후·기숙사까지 넣은 학부모 부담금은 1년에 415만 원 정도입니다(2025년 결산)."
+        "text": "정가는 궁중과 선비들이 부르던 차분하고 맑은 성악(가곡·가사·시조)입니다. 이야기를 극적으로 풀어내는 판소리나 지역의 흥을 담은 민요와는 발성과 호흡이 완전히 다릅니다."
       }
     }
   ]
@@ -272,6 +272,8 @@ ul,ol{list-style:none}
 .song-list{margin-top:16px;display:grid;gap:8px}
 .song-list li{font-size:16.5px;font-weight:600;line-height:1.6;letter-spacing:-.015em;color:#111111}
 .song-list .sn{margin-right:6px;font-weight:700;color:var(--green)}
+.song-sub{display:block;margin-top:3px;font-size:14.5px;font-weight:500;line-height:1.65;letter-spacing:-.01em;color:var(--sub)}
+.song-sub-k{margin-right:6px;font-weight:700;color:var(--green)}
 .tip{margin-top:18px;padding-left:16px;border-left:2px solid var(--green);font-size:15.5px;line-height:1.75;letter-spacing:-.01em;color:var(--body)}
 .tip-k{display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--green)}
 .note{margin-top:16px;padding:14px 16px;border-radius:6px;background:rgba(19,56,45,.045);font-size:15.5px;line-height:1.75;letter-spacing:-.01em;color:var(--body)}
@@ -334,6 +336,7 @@ ul,ol{list-style:none}
   .song{padding:26px 0}
   .song h3{font-size:18px}
   .song-list li{font-size:16px}
+  .song-sub{font-size:14px}
   .tip{font-size:15px}
   .note{margin-top:14px;padding:13px 14px;font-size:15px}
   .note-k{font-size:13px}
@@ -539,15 +542,18 @@ ul,ol{list-style:none}
         <article class="song">
           <h3>서울대학교 음악대학 국악과</h3>
           <ul class="song-list">
-            <li><span class="sn" aria-hidden="true">①</span>초견시창(처음 보는 악보를 바로 부르기)</li>
-            <li><span class="sn" aria-hidden="true">②</span>가사(지정곡)</li>
-            <li><span class="sn" aria-hidden="true">③</span>가곡(지정곡)</li>
+            <li><span class="sn" aria-hidden="true">①</span>초견시창 (1단계 · 30점)</li>
+            <li><span class="sn" aria-hidden="true">②</span>가사: 수양산가 (1단계 · 70점)</li>
+            <li><span class="sn" aria-hidden="true">③</span>가곡 (2단계 · 100점)
+              <span class="song-sub"><span class="song-sub-k">남창</span>우조 초수대엽(동창이) · 계면 두거(악양루)</span>
+              <span class="song-sub"><span class="song-sub-k">여창</span>우조 우락(바람은) · 계면 편수대엽(모란은)</span>
+            </li>
           </ul>
           <p class="tip">가사·가곡은 외워서 부릅니다. 면접·구술은 10분 내외입니다. 지정곡은 2026년 7월 24일 음악대학 홈페이지에 공지했고, 콩쿠르 수상은 점수에 넣지 않습니다.</p>
           <p class="note"><span class="note-k">초견시창</span>가사·가곡은 미리 외워 가지만, 초견시창은 그 자리에서 <strong>처음 보는 악보를 바로 불러야</strong> 해 변별력이 크게 갈립니다.</p>
         </article>
       </div>
-      <p class="footnote">※ 지정곡은 해마다 바뀝니다. 국립국악고 가곡은 2026학년도 『대마루 66』 5번·6번에서 2027학년도 4번·5번으로 바뀌었고, 『대마루 108』 106번과 평시조 1곡은 그대로였습니다. 서울대 가사·가곡은 해마다 7월에 음악대학 홈페이지에 공지합니다.</p>
+      <p class="footnote">※ 지정곡은 해마다 바뀝니다. 국립국악중 필수곡은 2026학년도 『대마루 108』 42번 → 2027학년도 38번으로 바뀌었습니다. 국립국악고 가곡은 2026학년도 『대마루 66』 5번·6번에서 2027학년도 4번·5번으로 바뀌었고, 『대마루 108』 106번과 평시조 1곡은 그대로였습니다. 서울대 가사는 2026학년도 「어부사」 → 2027학년도 「수양산가」였습니다. 서울대 가사·가곡은 해마다 7월에 음악대학 홈페이지에 공지합니다.</p>
       <p class="link-line">호흡과 시김새는 직접 들으며 익힐 수 있습니다. <a href="/lesson/">장명서 정가 레슨 보기 →</a></p>
     </div>
   </section>
@@ -569,8 +575,8 @@ ul,ol{list-style:none}
           <p class="faq-a">네, 갈 수 있습니다. 국립국악고는 국립국악중 출신만 뽑지 않고, 전국 중학교 졸업예정자면 지원합니다. 국립국악고는 내신이 200점(40%) 반영됩니다. 서울대도 학생부와 실기, 면접을 함께 봅니다.</p>
         </article>
         <article class="faq-item">
-          <h3 class="faq-q"><span class="q">Q3</span><span>학비와 기숙사는 얼마나 드나요?</span></h3>
-          <p class="faq-a">입학금과 수업료는 없습니다. 국립국악고엔 기숙사가 있고, 급식·방과후·기숙사까지 넣은 학부모 부담금은 1년에 415만 원 정도입니다(2025년 결산).</p>
+          <h3 class="faq-q"><span class="q">Q3</span><span>정가와 판소리·민요는 뭐가 다른가요?</span></h3>
+          <p class="faq-a">정가는 궁중과 선비들이 부르던 차분하고 맑은 성악(가곡·가사·시조)입니다. 이야기를 극적으로 풀어내는 판소리나 지역의 흥을 담은 민요와는 발성과 호흡이 완전히 다릅니다.</p>
         </article>
       </div>
     </div>
