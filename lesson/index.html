@@ -642,12 +642,13 @@ table.cmp td b{font-weight:600}
 .tpl-box{margin:16px 0 0;padding:16px;background:#f6f5f2;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;line-height:1.7;letter-spacing:-.01em;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .sheet-actions{margin-top:20px;display:flex;flex-direction:column;gap:10px}
 .sheet-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
-.sheet-btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
 .sheet-btn.primary{background:#171715;color:#ffffff;border:1px solid #171715}
 @media (hover:hover){
   .sheet-close:hover{background:rgba(17,17,17,.06)}
-  .sheet-btn.secondary:hover{background:rgba(17,17,17,.04)}
   .sheet-btn.primary:hover{background:#000000}
+}
+@media (min-width:769px){
+  .sheet-panel{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 48px));max-height:min(86vh,720px);padding:32px 28px 28px;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(17,17,17,.22)}
 }
 @media (max-width:768px){
   .float-inquiry{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(253,253,252,.94);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-top:1px solid var(--line);padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
@@ -714,7 +715,7 @@ table.cmp td b{font-weight:600}
             <li><span class="lk">수상</span><span class="lv">전국정가경창대회 대상 · 국무총리상</span></li>
           </ul>
           <div class="hero-cta">
-            <a class="cta-btn" href="mailto:msg131106@gmail.com?subject=[정가 레슨 문의]">레슨 문의 · msg131106@gmail.com</a>
+            <a class="cta-btn" href="mailto:msg131106@gmail.com?subject=[정가 레슨 문의]" data-open-inquiry aria-haspopup="dialog" aria-controls="inquirySheet">레슨 문의 · msg131106@gmail.com</a>
             <a class="cta-link" href="#method">수업 방식 먼저 보기 ↓</a>
           </div>
           <p class="hero-micro">서울 서초구 국립국악고 근처 1:1 대면 레슨.</p>
@@ -992,7 +993,7 @@ table.cmp td b{font-weight:600}
             <h3 class="cta-head" id="cta-h">레슨 상담 문의</h3>
             <p class="cta-text">목적과 희망 요일을 적어 메일로 보내 주세요.</p>
             <div class="cta-actions">
-              <a class="cta-btn" href="mailto:msg131106@gmail.com?subject=[정가 레슨 문의]">msg131106@gmail.com으로 문의하기</a>
+              <a class="cta-btn" href="mailto:msg131106@gmail.com?subject=[정가 레슨 문의]" data-open-inquiry aria-haspopup="dialog" aria-controls="inquirySheet">msg131106@gmail.com으로 문의하기</a>
             </div>
           </div>
         </aside>
@@ -1075,8 +1076,7 @@ table.cmp td b{font-weight:600}
 - 희망 요일·시간대:
 - 궁금한 점:</pre>
     <div class="sheet-actions">
-      <button type="button" class="sheet-btn secondary" id="sheetCopy">양식 복사</button>
-      <a class="sheet-btn primary" id="sheetMail" href="mailto:msg131106@gmail.com?subject=%5B%EC%A0%95%EA%B0%80%20%EB%A0%88%EC%8A%A8%20%EB%AC%B8%EC%9D%98%5D&amp;body=-%20%ED%95%99%EC%83%9D%20%ED%95%99%EB%85%84%20%28%EB%98%90%EB%8A%94%20%EC%84%B1%EC%9D%B8%29%3A%0D%0A-%20%EB%AA%A9%EC%A0%81%20%28%EC%9E%85%EC%8B%9C%20%2F%20%EC%9E%AC%ED%95%99%EC%83%9D%20%EA%B5%90%EB%82%B4%20%EC%8B%A4%EA%B8%B0%C2%B7%EA%B5%90%EA%B3%BC%EC%9A%B0%EC%88%98%20%2F%20%EC%A0%84%ED%96%A5%20%2F%20%EC%B7%A8%EB%AF%B8%29%3A%0D%0A-%20%ED%98%84%EC%9E%AC%20%EB%B0%B0%EC%9A%B4%20%EA%B3%A1%C2%B7%EA%B2%BD%EB%A0%A5%3A%0D%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9A%94%EC%9D%BC%C2%B7%EC%8B%9C%EA%B0%84%EB%8C%80%3A%0D%0A-%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A%0D%0A">메일 앱 열기 →</a>
+      <button type="button" class="sheet-btn primary" id="sheetCopyEmail">이메일 주소 복사하기</button>
     </div>
   </div>
 </div>
@@ -1087,11 +1087,17 @@ table.cmp td b{font-weight:600}
   var sheet = document.getElementById('inquirySheet');
   var backdrop = document.getElementById('sheetBackdrop');
   var closeBtn = document.getElementById('sheetClose');
-  var copyBtn = document.getElementById('sheetCopy');
-  var tpl = document.getElementById('sheetTemplate');
+  var copyBtn = document.getElementById('sheetCopyEmail');
+  var EMAIL = 'msg131106@gmail.com';
+  var COPY_LABEL = '이메일 주소 복사하기';
+  var COPIED_LABEL = '메일 주소를 복사했어요';
+  var FAIL_LABEL = '복사에 실패했어요. 위 주소를 길게 눌러 복사해 주세요.';
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-open-inquiry]'));
   var copyTimer = null;
+  var lastTrigger = null;
   if (!bar || !sheet) return;
-  function openSheet(){
+  function openSheet(e){
+    if (e && e.currentTarget && e.currentTarget !== bar) lastTrigger = e.currentTarget;
     sheet.classList.add('open');
     sheet.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
@@ -1103,21 +1109,29 @@ table.cmp td b{font-weight:600}
     sheet.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
-    bar.focus({preventScroll:true});
+    var back = (lastTrigger && lastTrigger.getClientRects().length) ? lastTrigger : bar;
+    if (back && back.getClientRects().length) back.focus({preventScroll:true});
   }
+  triggers.forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      openSheet(e);
+    });
+  });
   bar.addEventListener('click', openSheet);
   closeBtn.addEventListener('click', closeSheet);
   backdrop.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){
     if ((e.key === 'Escape' || e.key === 'Esc') && sheet.classList.contains('open')) closeSheet();
   });
-  function markCopied(){
-    copyBtn.textContent = '복사됨 ✓';
+  function showLabel(text, ms){
+    if (!copyBtn) return;
+    copyBtn.textContent = text;
     if (copyTimer) clearTimeout(copyTimer);
     copyTimer = setTimeout(function(){
-      copyBtn.textContent = '양식 복사';
+      copyBtn.textContent = COPY_LABEL;
       copyTimer = null;
-    }, 2000);
+    }, ms);
   }
   function fallbackCopy(text){
     var ta = document.createElement('textarea');
@@ -1135,16 +1149,17 @@ table.cmp td b{font-weight:600}
     document.body.removeChild(ta);
     return ok;
   }
-  copyBtn.addEventListener('click', function(){
-    var text = tpl ? tpl.textContent : '';
+  function copyEmail(){
+    function done(ok){ showLabel(ok ? COPIED_LABEL : FAIL_LABEL, ok ? 2500 : 3000); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(markCopied, function(){
-        if (fallbackCopy(text)) markCopied();
+      navigator.clipboard.writeText(EMAIL).then(function(){ done(true); }, function(){
+        done(fallbackCopy(EMAIL));
       });
-    } else if (fallbackCopy(text)) {
-      markCopied();
+    } else {
+      done(fallbackCopy(EMAIL));
     }
-  });
+  }
+  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
 })();
 </script>
 <script>
