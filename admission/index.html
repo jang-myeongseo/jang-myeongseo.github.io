@@ -247,7 +247,7 @@ ul,ol{list-style:none}
 .stat{padding:36px 0;border-bottom:1px solid var(--line)}
 .stat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .stat-head h3{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--green)}
-.stat-head span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.stat-head span,.song .who{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .stat-grid{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:26px}
 .stat-grid.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stat-cell{min-width:0}
@@ -276,7 +276,7 @@ ul,ol{list-style:none}
 /* 03 지정곡 */
 .songs{margin-top:44px;border-top:1px solid var(--line)}
 .song{padding:30px 0;border-bottom:1px solid var(--line)}
-.song h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--green)}
+.song h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--green)}
 .song-list{margin-top:16px;display:grid;gap:8px}
 .song-list li{font-size:16.5px;font-weight:600;line-height:1.6;letter-spacing:-.015em;color:#111111}
 .song-list .sn{margin-right:6px;font-weight:700;color:var(--green)}
@@ -532,7 +532,7 @@ ul,ol{list-style:none}
 
       <div class="songs">
         <article class="song">
-          <h3>국립국악중학교</h3>
+          <h3>국립국악중학교 <span class="who">2027학년도 기준</span></h3>
           <ul class="song-list">
             <li><span class="sn" aria-hidden="true">①</span>『대마루 108』 38번 (필수곡)</li>
             <li><span class="sn" aria-hidden="true">②</span>가곡·가사·시조 중 자유곡 1곡</li>
@@ -541,7 +541,7 @@ ul,ol{list-style:none}
         </article>
 
         <article class="song">
-          <h3>국립국악고등학교</h3>
+          <h3>국립국악고등학교 <span class="who">2027학년도 기준</span></h3>
           <ul class="song-list">
             <li><span class="sn" aria-hidden="true">①</span>가곡: 『대마루 108』 106번, 『대마루 66』 4번·5번 (150점)</li>
             <li><span class="sn" aria-hidden="true">②</span>평시조 1곡 (150점)</li>
@@ -551,7 +551,7 @@ ul,ol{list-style:none}
         </article>
 
         <article class="song">
-          <h3>서울대학교 음악대학 국악과</h3>
+          <h3>서울대학교 음악대학 국악과 <span class="who">2027학년도 기준</span></h3>
           <ul class="song-list">
             <li><span class="sn" aria-hidden="true">①</span>초견시창 (1단계 · 30점)</li>
             <li><span class="sn" aria-hidden="true">②</span>가사: 수양산가 (1단계 · 70점)</li>
@@ -560,7 +560,7 @@ ul,ol{list-style:none}
               <span class="song-sub"><span class="song-sub-k">여창</span>우조 우락(바람은) · 계면 편수대엽(모란은)</span>
             </li>
           </ul>
-          <p class="tip">가사·가곡은 외워서 부릅니다. 면접·구술은 10분 내외입니다. 지정곡은 2026년 7월 24일 음악대학 홈페이지에 공지했고, 콩쿠르 수상은 점수에 넣지 않습니다.</p>
+          <p class="tip">가사·가곡은 외워서 부릅니다. 면접·구술은 10분 내외입니다. 지정곡은 2026년 7월 24일 음악대학 홈페이지에 공지했습니다.</p>
           <p class="note"><span class="note-k">초견시창</span>가사·가곡은 미리 외워 가지만, 초견시창은 그 자리에서 <strong>처음 보는 악보를 바로 불러야</strong> 해 변별력이 크게 갈립니다.</p>
         </article>
       </div>
