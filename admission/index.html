@@ -293,6 +293,13 @@ ul,ol{list-style:none}
 .note strong{font-weight:700;color:#111111}
 .footnote{margin-top:26px;font-size:14px;line-height:1.75;letter-spacing:-.01em;color:var(--muted)}
 .footnote + .footnote{margin-top:8px}
+.chg-t{font-size:14px;line-height:1.75;letter-spacing:-.01em;color:var(--muted)}
+.chg-yr{display:inline-block}
+.chg-list{margin-top:8px;display:grid;gap:3px}
+.chg-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:baseline;font-size:14px;line-height:1.7;letter-spacing:-.01em;color:var(--muted)}
+.chg-k{font-weight:600;color:var(--sub);white-space:nowrap}
+.chg-v{font-variant-numeric:tabular-nums}
+.chg-e{display:inline-block;margin-left:2px;font-size:12.5px;color:var(--muted)}
 .src-row{margin-top:10px;font-size:14px;line-height:1.75;letter-spacing:-.01em;color:var(--muted)}
 .src-row a{display:inline-block;padding:5px 0;line-height:1.4;color:var(--sub);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(17,17,17,.25)}
 
@@ -581,7 +588,14 @@ ul,ol{list-style:none}
           <p class="note"><span class="note-k">초견시창</span>가사·가곡은 미리 외워 가지만, 초견시창은 그 자리에서 <strong>처음 보는 악보를 바로 불러야</strong> 해 변별력이 크게 갈립니다.</p>
         </article>
       </div>
-      <p class="footnote">※ 지정곡은 해마다 바뀝니다. 국립국악중 필수곡은 2026학년도 『대마루 108』 42번 → 2027학년도 38번으로 바뀌었습니다. 국립국악고 가곡은 2026학년도 『대마루 66』 5번·6번에서 2027학년도 4번·5번으로 바뀌었고, 『대마루 108』 106번과 평시조 1곡은 그대로였습니다. 서울대 가사는 2026학년도 「어부사」 → 2027학년도 「수양산가」로 바뀌었습니다. 서울대 가사·가곡은 해마다 7월 서울대 음악대학 홈페이지에 공지됩니다.</p>
+      <div class="footnote chg">
+        <p class="chg-t">※ 지정곡은 해마다 바뀝니다. <span class="chg-yr">(2026 → 2027학년도 변경 예시)</span></p>
+        <ul class="chg-list">
+          <li><span class="chg-k">국립국악중</span><span class="chg-v">『대마루 108』 42번 → 38번</span></li>
+          <li><span class="chg-k">국립국악고</span><span class="chg-v">『대마루 66』 5·6번 → 4·5번 <span class="chg-e">(나머지 동일)</span></span></li>
+          <li><span class="chg-k">서울대 국악과</span><span class="chg-v">가사 「어부사」 → 「수양산가」 <span class="chg-e">(매년 7월 음대 홈페이지 공지)</span></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
