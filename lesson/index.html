@@ -231,7 +231,7 @@
       "name": "타 전공 전향이나 국악기 미경험자도 입시가 가능한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네, 타 전공 전향생과 국악기를 다뤄 본 적 없는 분도 준비할 수 있습니다. 성악(정가) 전공은 악기 전공이 아니며, 무반주·암보 연습이 중요합니다."
+        "text": "네, 타 전공 전향생과 국악기를 다뤄 본 적 없는 분도 준비할 수 있습니다. 성악(정가) 전공은 악기를 다루는 전공이 아닙니다."
       }
     }
   ]
@@ -606,6 +606,13 @@ table.cmp td b{font-weight:600}
 .faq-q .q{flex:none;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted);padding-top:8px;width:28px}
 .faq-a{margin-top:12px;padding-left:44px;max-width:var(--read);font-size:17px;line-height:1.65;letter-spacing:-.015em;color:#111111}
 .faq-a a{color:#111111;text-underline-offset:4px;text-decoration-thickness:1px}
+.faq-item summary{list-style:none;cursor:pointer;align-items:flex-start;padding:6px 0;margin:-6px 0;-webkit-tap-highlight-color:transparent}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{display:none}
+.faq-ic{position:relative;flex:none;margin-left:auto;margin-top:4px;width:18px;height:18px;color:#111111;transition:transform .2s ease}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-ic::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item[open] .faq-ic{transform:rotate(45deg)}
 @media (max-width:620px){
   .faq-q{gap:10px}
   .faq-q .q{width:22px}
@@ -717,7 +724,6 @@ table.cmp td b{font-weight:600}
           <div class="hero-cta">
             <a class="cta-btn" href="mailto:msg131106@gmail.com?subject=[정가 레슨 문의]" data-open-inquiry aria-haspopup="dialog" aria-controls="inquirySheet">레슨 문의 · msg131106@gmail.com</a>
           </div>
-          <p class="hero-micro">서울 서초구 국립국악고 근처 1:1 대면 레슨.</p>
         </div>
       </div>
     </div>
@@ -745,7 +751,7 @@ table.cmp td b{font-weight:600}
           <li class="scard">
             <span class="num">01</span>
             <h3>3분의 무반주 실기가 결정합니다</h3>
-            <p>국립국악고도, 서울대도 결국 무반주·암보 실기입니다. 실기장의 기회는 단 한 번입니다.</p>
+            <p>국립국악고도, 서울대도 결국 무반주 실기(서울대는 초견시창 포함)입니다. 실기장의 기회는 단 한 번입니다.</p>
           </li>
           <li class="scard">
             <span class="num">02</span>
@@ -980,7 +986,6 @@ table.cmp td b{font-weight:600}
           <li><span class="hn">03</span><p class="ht">1회 유료 시범레슨(진단)</p><p class="hd">소리를 듣고 60분 동안 방향을 정리합니다.</p></li>
           <li><span class="hn">04</span><p class="ht">정규 1:1 커리큘럼 안내</p><p class="hd">진단을 바탕으로 목표에 맞는 커리큘럼과 수업료를 정합니다.</p></li>
         </ol>
-        <p class="tbl-note">수업은 서울 서초구 국립국악고 근처에서 1:1 대면으로 진행합니다.</p>
 
         <div class="exclude">
           <h3>이런 분께는 맞지 않을 수 있습니다</h3>
@@ -1015,26 +1020,26 @@ table.cmp td b{font-weight:600}
       </header>
       <div class="sec-body">
         <div class="faq">
-          <article class="faq-item">
-            <h3 class="faq-q"><span class="q">Q1</span><span class="faq-question">정가를 처음 배워도 시작할 수 있나요?</span></h3>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="q">Q1</span><span class="faq-question">정가를 처음 배워도 시작할 수 있나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
             <p class="faq-a">네, 처음부터 시작합니다. 첫 수업에서는 호흡과 자세, 소리 내는 감각부터 살피고 평시조 한 구절을 불러 봅니다.</p>
-          </article>
-          <article class="faq-item">
-            <h3 class="faq-q"><span class="q">Q2</span><span class="faq-question">입시뿐 아니라 재학생 교내 실기평가·교과우수 관리도 가능한가요?</span></h3>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="q">Q2</span><span class="faq-question">입시뿐 아니라 재학생 교내 실기평가·교과우수 관리도 가능한가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
             <p class="faq-a">네, 가능합니다. 학기 내내 교내 실기평가와 정기평가, 전공 교과 우수 성적을 챙기고 발표회·콩쿠르도 준비합니다.</p>
-          </article>
-          <article class="faq-item">
-            <h3 class="faq-q"><span class="q">Q3</span><span class="faq-question">수업은 어디서, 어떻게 진행되나요?</span></h3>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="q">Q3</span><span class="faq-question">수업은 어디서, 어떻게 진행되나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
             <p class="faq-a">서울 서초구 국립국악고 근처에서 1:1 대면 레슨으로 진행합니다. 수업 시간은 60분 기준입니다.</p>
-          </article>
-          <article class="faq-item">
-            <h3 class="faq-q"><span class="q">Q4</span><span class="faq-question">시범 레슨과 수업료는 어떻게 되나요?</span></h3>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="q">Q4</span><span class="faq-question">시범 레슨과 수업료는 어떻게 되나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
             <p class="faq-a">등록 전에 유료 시범레슨(60분)을 받아 보실 수 있습니다. 정규 수업은 1:1 60분 기준이며, 수업료는 상담 후에 정합니다. 문의: msg131106@gmail.com.</p>
-          </article>
-          <article class="faq-item">
-            <h3 class="faq-q"><span class="q">Q5</span><span class="faq-question">타 전공 전향이나 국악기 미경험자도 입시가 가능한가요?</span></h3>
-            <p class="faq-a">네, 타 전공 전향생과 국악기를 다뤄 본 적 없는 분도 준비할 수 있습니다. 성악(정가) 전공은 악기 전공이 아니며, 무반주·암보 연습이 중요합니다.</p>
-          </article>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="q">Q5</span><span class="faq-question">타 전공 전향이나 국악기 미경험자도 입시가 가능한가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+            <p class="faq-a">네, 타 전공 전향생과 국악기를 다뤄 본 적 없는 분도 준비할 수 있습니다. 성악(정가) 전공은 악기를 다루는 전공이 아닙니다.</p>
+          </details>
         </div>
       </div>
     </div>

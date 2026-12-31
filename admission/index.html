@@ -306,6 +306,13 @@ ul,ol{list-style:none}
 .faq-q{display:flex;gap:12px;font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#111111}
 .faq-q .q{flex:none;color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
 .faq-a{margin-top:12px;font-size:16px;line-height:1.8;letter-spacing:-.015em;color:var(--body)}
+.faq-item summary{list-style:none;cursor:pointer;align-items:flex-start;padding:6px 0;margin:-6px 0;-webkit-tap-highlight-color:transparent}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{display:none}
+.faq-ic{position:relative;flex:none;margin-left:auto;margin-top:4px;width:18px;height:18px;color:var(--green);transition:transform .2s ease}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-ic::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item[open] .faq-ic{transform:rotate(45deg)}
 
 /* closing CTA */
 .closing{padding:clamp(76px,8.4vw,112px) 0 clamp(64px,7vw,96px);border-top:1px solid var(--line)}
@@ -535,7 +542,6 @@ ul,ol{list-style:none}
         <span class="idx">03</span>
         <h2 id="h-songs">시험 방식과 지정곡</h2>
       </header>
-      <p class="lead">2027학년도 성악(정가) 지정곡입니다.</p>
       <p class="gloss">가곡은 장단에 맞춰, 가사는 장단 없이 길게, 시조는 세 장으로 짧게 부릅니다.</p>
 
       <div class="songs">
@@ -584,22 +590,22 @@ ul,ol{list-style:none}
       </header>
 
       <div class="faq">
-        <article class="faq-item">
-          <h3 class="faq-q"><span class="q">Q1</span><span>입시 준비는 언제부터 시작하나요?</span></h3>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="q">Q1</span><span>입시 준비는 언제부터 시작하나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
           <p class="faq-a">따로 정해진 시기는 없습니다. 국악중·국악고·서울대 중 목표 학교의 실기 곡을 익힐 여유를 두고 준비하는 경우가 많습니다.</p>
-        </article>
-        <article class="faq-item">
-          <h3 class="faq-q"><span class="q">Q2</span><span>일반 중학교에서도 국립국악고와 서울대 국악과에 갈 수 있나요?</span></h3>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="q">Q2</span><span>일반 중학교에서도 국립국악고와 서울대 국악과에 갈 수 있나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
           <p class="faq-a">네, 갈 수 있습니다. 국립국악고는 국립국악중 출신 학생이 아니더라도 전국 중학교 졸업예정자면 누구나 지원 가능합니다.</p>
-        </article>
-        <article class="faq-item">
-          <h3 class="faq-q"><span class="q">Q3</span><span>정가와 판소리·민요는 뭐가 다른가요?</span></h3>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="q">Q3</span><span>정가와 판소리·민요는 뭐가 다른가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
           <p class="faq-a">정가는 궁중과 선비들이 부르던 차분하고 맑은 성악(가곡·가사·시조)입니다. 이야기를 극적으로 풀어내는 판소리나 지역의 흥을 담은 민요와는 발성과 호흡이 완전히 다릅니다.</p>
-        </article>
-        <article class="faq-item">
-          <h3 class="faq-q"><span class="q">Q4</span><span>『대마루 108 · 66』은 곡 제목인가요?</span></h3>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="q">Q4</span><span>『대마루 108 · 66』은 곡 제목인가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
           <p class="faq-a">아니요, 노래 제목이 아니라 번호를 매긴 정가 연습곡 교재입니다. 피아노의 체르니, 서양 성악의 콘코네처럼 근현대 국악 교육자 김기수 선생님이 단계별로 정리해 둔 교재라, 공식 요강에도 『대마루 108』 38번·『대마루 66』 4번처럼 번호로 표기됩니다.</p>
-        </article>
+        </details>
       </div>
     </div>
   </section>
@@ -616,7 +622,6 @@ ul,ol{list-style:none}
       <h2 id="closing-h">입시와 시창, 어디서부터 준비할지 막막하다면</h2>
       <p>지금 부르는 소리를 듣고, 남은 기간에 무엇을 어떤 순서로 연습할지 짚어 드립니다. 레슨은 서울 서초구 국립국악고 근처에서 1:1 대면으로 진행합니다.</p>
       <a class="cta-btn" href="/lesson/">장명서 정가 레슨 안내 보기 →</a>
-      <p class="cta-note">수업 방식과 문의 방법은 레슨 페이지에서 확인하실 수 있습니다.</p>
     </div>
   </section>
 
