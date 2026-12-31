@@ -35,9 +35,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="profile-960.webp" imagesrcset="profile-640.webp 640w, profile-960.webp 960w, profile-1440.webp 1440w" imagesizes="(max-width: 860px) 100vw, (max-width: 1100px) and (orientation: portrait) 100vw, (max-width: 1345px) 58vw, 780px" fetchpriority="high">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" type="image/webp" href="profile-768.webp" imagesrcset="profile-640.webp 640w, profile-720.webp 720w, profile-768.webp 768w, profile-960.webp 960w, profile-1200.webp 1200w, profile-1440.webp 1440w" imagesizes="(max-width: 860px) 100vw, (max-width: 1100px) and (orientation: portrait) 100vw, (max-width: 1345px) 58vw, 780px" fetchpriority="high">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://www.google-analytics.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <style>
 :root{
   --bg:#fdfdfc;
@@ -485,7 +488,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 
 <div class="top-ctl top-ctl-left">
   <div class="lang" role="group" aria-label="언어" data-en-aria="Language" data-zh-aria="語言" data-ja-aria="言語" data-fr-aria="Langue">
-          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="언어 선택: 한국어">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="언어 선택: 한국어 KR">
             <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
             <span class="lang-code">KR</span>
             <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
@@ -542,7 +545,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
 <main>
 <section class="hero" aria-label="장명서" data-en-aria="Jang Myeongseo" data-zh-aria="張名舒" data-ja-aria="チャン・ミョンソ" data-fr-aria="Jang Myeongseo">
   <picture class="hero-bg">
-    <source type="image/webp" srcset="profile-640.webp 640w, profile-960.webp 960w, profile-1440.webp 1440w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) and (orientation: portrait) 100vw, (max-width: 1345px) 58vw, 780px">
+    <source type="image/webp" srcset="profile-640.webp 640w, profile-720.webp 720w, profile-768.webp 768w, profile-960.webp 960w, profile-1200.webp 1200w, profile-1440.webp 1440w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) and (orientation: portrait) 100vw, (max-width: 1345px) 58vw, 780px">
     <img src="profile.jpg" width="2000" height="3000" loading="eager" decoding="async" alt="꽃 장식을 하고 검은 한복을 입고 서 있는 장명서의 프로필 사진" data-en-alt="Portrait of Jang Myeongseo in black hanbok with a floral headpiece" data-zh-alt="頭戴花飾、身穿黑色韓服站立的張名舒個人照" data-ja-alt="花飾りを着け、黒い韓服を着て立つチャン・ミョンソのプロフィール写真" data-fr-alt="Portrait de Jang Myeongseo en hanbok noir, coiffée d’une parure florale" fetchpriority="high">
   </picture>
   <div class="wrap hero-inner">
@@ -961,7 +964,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       ogTitle: '장명서 Jang Myeongseo — 국악 가수 · 정가 보컬',
       ogDesc: '국악 가수이자 국가무형유산 가곡 이수자, 정가 보컬리스트 장명서의 공식 소개 페이지. 천 년의 한국 성악을 노래하는 오늘의 목소리.',
       ogLocale: 'ko_KR',
-      langLabel: '언어 선택: 한국어'
+      langLabel: '언어 선택: 한국어 KR'
     },
     en: {
       htmlLang: 'en',
@@ -971,7 +974,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       ogTitle: 'Jang Myeongseo',
       ogDesc: "A voice of today, singing Korea's thousand-year vocal tradition",
       ogLocale: 'en_US',
-      langLabel: 'Language: English'
+      langLabel: 'Language: English EN'
     },
     zh: {
       htmlLang: 'zh-Hant',
@@ -981,7 +984,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       ogTitle: '張名舒 Jang Myeongseo',
       ogDesc: '以今日之聲，唱出韓國千年的聲樂傳統',
       ogLocale: 'zh_TW',
-      langLabel: '語言：繁體中文'
+      langLabel: '語言：繁體中文 繁'
     },
     ja: {
       htmlLang: 'ja',
@@ -991,7 +994,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       ogTitle: 'チャン・ミョンソ Jang Myeongseo',
       ogDesc: '千年の歴史を誇る韓国の伝統声楽を、今の声で歌う',
       ogLocale: 'ja_JP',
-      langLabel: '言語：日本語'
+      langLabel: '言語：日本語 日'
     },
     fr: {
       htmlLang: 'fr',
@@ -1001,7 +1004,7 @@ html[lang="ja"] .contact-lead{letter-spacing:.01em}
       ogTitle: 'Jang Myeongseo',
       ogDesc: 'Une voix d’aujourd’hui pour chanter la tradition vocale millénaire de la Corée',
       ogLocale: 'fr_FR',
-      langLabel: 'Langue : français'
+      langLabel: 'Langue : français FR'
     }
   };
   var textEls = Array.prototype.slice.call(document.querySelectorAll('[data-en],[data-zh],[data-ja],[data-fr]'));
