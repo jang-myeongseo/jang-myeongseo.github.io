@@ -579,6 +579,24 @@ table.cmp td b{font-weight:600}
 }
 .tbl-note{margin-top:16px;max-width:760px;font-size:13px;font-weight:500;line-height:1.55;letter-spacing:.02em;color:var(--muted)}
 
+/* cross-link text + preview card */
+.ref-link{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:500;line-height:1.5;letter-spacing:-.005em;color:#111111;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(17,17,17,.32);transition:text-decoration-color .18s ease}
+.ref-link:hover,.ref-link:focus-visible{text-decoration-color:#111111}
+.scard .ref-link,.tracks-main > li .ref-link{margin-top:auto;padding-top:18px;align-self:flex-start}
+.link-preview{margin-top:16px;display:flex;align-items:stretch;gap:20px;padding:14px 14px 14px 20px;border:1px solid rgba(17,17,17,.13);border-radius:10px;background:var(--surface);color:#111111;text-decoration:none;transition:border-color .18s ease}
+.link-preview:hover,.link-preview:focus-visible{border-color:rgba(17,17,17,.42)}
+.lp-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.lp-url{font-size:12px;font-weight:500;letter-spacing:.02em;line-height:1.5;color:var(--muted)}
+.lp-title{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.45;color:#111111}
+.lp-desc{font-size:14px;font-weight:400;line-height:1.55;letter-spacing:-.01em;color:var(--muted)}
+.lp-thumb{flex:none;width:200px;min-height:128px;border-radius:7px;overflow:hidden;background:#123328}
+.lp-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+@media (max-width:760px){
+  .link-preview{flex-direction:column-reverse;gap:12px;padding:12px}
+  .lp-thumb{width:100%;min-height:0;aspect-ratio:16/6.5}
+  .lp-body{padding:2px 4px 4px}
+}
+
 /* CTA card */
 .cta-card{margin-top:48px;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);background:var(--surface);border:1px solid rgba(17,17,17,.11)}
 .cta-photo{position:relative;overflow:hidden;background:#e7e4de;border-right:1px solid var(--line)}
@@ -752,6 +770,7 @@ table.cmp td b{font-weight:600}
             <span class="num">01</span>
             <h3>3분의 무반주 실기가 결정합니다</h3>
             <p>국립국악고도, 서울대도 결국 무반주 실기(서울대는 초견시창 포함)입니다. 실기장의 기회는 단 한 번입니다.</p>
+            <a class="ref-link" href="/admission/#people">학교별 실기 비중·경쟁률 보기 →</a>
           </li>
           <li class="scard">
             <span class="num">02</span>
@@ -867,6 +886,7 @@ table.cmp td b{font-weight:600}
             <p class="track-sub">국악중·고 · 서울대·한예종 등 음대 국악과</p>
             <p class="track-desc">학교별 전형에 맞춰 지정곡과 실기를 탄탄히 준비하려는 학생</p>
             <p class="chips"><span>지정곡</span><span>초견시창</span><span>정간보</span><span>구술면접</span></p>
+            <a class="ref-link" href="/admission/#songs">2027 지정곡·일정 확인하기 →</a>
           </li>
           <li>
             <span class="track-tag">유형 B · 재학생</span>
@@ -897,23 +917,20 @@ table.cmp td b{font-weight:600}
           <table class="cmp">
             <caption>2027학년도 모집요강 기준</caption>
             <thead>
-              <tr><th scope="col">학교 · 전공</th><th scope="col">전형</th><th scope="col">실기 과제와 유의할 점</th></tr>
+              <tr><th scope="col">학교 · 전공</th><th scope="col" colspan="2">핵심 요약</th></tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">국립국악중학교<small>성악(정가)</small></th>
-                <td data-label="전형">전공실기 70점(70%) + 면접 30점(30%)</td>
-                <td data-label="실기·유의">지정곡 무반주 독창 · 서면면접 15분</td>
+                <td colspan="2" data-label="핵심 요약">전공실기 70점(70%) + 면접 30점(30%) · 지정곡 무반주 독창 · 전공실기 49점(70점 만점의 70%) 미만 불합격</td>
               </tr>
               <tr>
                 <th scope="row">국립국악고등학교<small>성악(정가)</small></th>
-                <td data-label="전형">실기 300점(60%) + 내신 200점(40%)</td>
-                <td data-label="실기·유의">지정곡 2곡(각 3분) 무반주 암보 · 실기 210점(300점의 70%) 미만 불합격</td>
+                <td colspan="2" data-label="핵심 요약">실기 300점(60%) + 내신 200점(40%) · 지정곡 2곡(각 3분) 무반주 암보 · 실기 210점(300점의 70%) 미만 불합격</td>
               </tr>
               <tr>
                 <th scope="row">서울대학교 음악대학 국악과<small>성악(정가)</small></th>
-                <td data-label="전형">학생부종합(일반전형) · 서류 50 + 실기 50 → 실기 40 + 면접·구술 10</td>
-                <td data-label="실기·유의">초견시창 · 가사·가곡 지정곡 암보 · 면접·구술 10분</td>
+                <td colspan="2" data-label="핵심 요약">학생부종합(일반전형) · 서류 50 + 실기 50 → 실기 40 + 면접·구술 10 · 초견시창·지정곡 암보</td>
               </tr>
               <tr>
                 <th scope="row">한국예술종합학교 전통예술원 음악과<small>성악(정가)</small></th>
@@ -923,7 +940,15 @@ table.cmp td b{font-weight:600}
             </tbody>
           </table>
         </div>
-        <p class="tbl-note">※ 2027학년도 모집요강 기준입니다. 지정곡과 전형은 해마다 달라 그해 모집요강을 확인하세요.</p>
+        <p class="tbl-note">※ 2027학년도 모집요강 기준입니다.</p>
+        <a class="link-preview" href="/admission/">
+          <span class="lp-body">
+            <span class="lp-url">jangmyeongseo.com/admission</span>
+            <span class="lp-title">국악중·국악고·서울대 정가 입시 가이드</span>
+            <span class="lp-desc">2027학년도 모집요강 기준 경쟁률·모집 인원·일정·지정곡 정리</span>
+          </span>
+          <span class="lp-thumb"><img src="/admission/hero-sha-800.webp" width="800" height="741" loading="lazy" decoding="async" alt="서울대학교 샤 정문"></span>
+        </a>
       </div>
     </div>
   </section>
