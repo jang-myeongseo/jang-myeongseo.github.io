@@ -6,13 +6,37 @@
 <title>장명서 Jang Myeongseo — 국악 가수 · 정가 보컬</title>
 <meta name="description" content="국악 가수이자 국가무형유산 가곡 이수자, 정가 보컬리스트 장명서의 공식 소개 페이지. 천 년의 한국 성악을 노래하는 오늘의 목소리.">
 <meta name="theme-color" content="#fdfdfc">
-<!-- Google tag (gtag.js, GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-90RYTHLQQB"></script>
+<!-- Google tag (gtag.js, GA4) — 본인 기기 차단: ?me=1 로 jms_ga_optout 저장(이 기기 GA4 전송 중지), ?me=0 으로 해제 -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-90RYTHLQQB');
+  (function () {
+    var GA_ID = 'G-90RYTHLQQB';
+    var optout = false;
+    try {
+      var q = window.location.search || '';
+      if (/(?:^|[?&])me=1(?:&|$)/.test(q)) {
+        optout = true;
+        try { localStorage.setItem('jms_ga_optout', '1'); } catch (e) {}
+      } else if (/(?:^|[?&])me=0(?:&|$)/.test(q)) {
+        try { localStorage.removeItem('jms_ga_optout'); } catch (e) {}
+      }
+      if (localStorage.getItem('jms_ga_optout') === '1') optout = true;
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    if (optout) {
+      window['ga-disable-' + GA_ID] = true;
+      document.documentElement.dataset.gaOptout = '1';
+      try { console.log('[GA4] 본인 기기 옵트아웃 활성 — 이 기기는 GA4에서 제외됩니다 (해제: ?me=0)'); } catch (e) {}
+      return;
+    }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  })();
 </script>
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="장명서">
