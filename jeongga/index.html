@@ -334,6 +334,13 @@ table.cmp td b{font-weight:600}
 .video-frame{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;border:1px solid var(--line)}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-embed figcaption{margin-top:12px;font-size:13.5px;line-height:1.68;color:var(--muted);letter-spacing:-.003em}
+.video-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+.video-grid .video-embed{margin-top:0}
+.video-grid .video-embed:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 11px);margin-left:auto;margin-right:auto}
+@media (max-width:700px){
+  .video-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+  .video-grid .video-embed:last-child:nth-child(odd){grid-column:auto;width:auto;margin:0}
+}
 /* artist CTA card */
 .cta-card{margin-top:44px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);background:var(--bg-soft);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .cta-photo{position:relative;overflow:hidden;background:#e7e4de}
@@ -597,6 +604,27 @@ table.cmp td b{font-weight:600}
           </div>
           <figcaption>2022년 11월 9일 서울 월하예당에서 열린 월하예당 선비풍류방 '장명서 월하대상 수상 기념 무대'에서 부른 여창가곡 우조 중거 〈청조야〉예요.</figcaption>
         </figure>
+
+        <div class="video-grid">
+          <figure class="video-embed">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/qwj_UvO97Ec" title="남창지름시조 벽사창이 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption>장명서가 부른 남창지름시조 〈벽사창이〉예요.</figcaption>
+          </figure>
+          <figure class="video-embed">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/xmSRLXGaYrc" title="2022 화음 가객 일반부 가곡 태평가 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption>2022년 「화음(和音)」 가객 일반부 무대에서 부른 가곡 〈태평가〉예요.</figcaption>
+          </figure>
+          <figure class="video-embed">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/BiKDDNk8HW4" title="여창가곡 계면조 태평가 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption>여창가곡 계면조 〈태평가〉예요.</figcaption>
+          </figure>
+        </div>
 
         <aside class="cta-card" aria-labelledby="cta-h">
           <div class="cta-photo">
