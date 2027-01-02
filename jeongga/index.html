@@ -52,7 +52,7 @@
   "description": "국악 정가 뜻과 정가 판소리 차이, 가곡·가사·시조 차이를 한눈에 정리한 입문 가이드. 정가(正歌)는 쉽게 말해 조선시대 왕실과 양반이 즐기던 정악(正樂) 계통의 성악이에요. 국가무형유산 가곡의 보유자와 전승, 정가 보컬리스트 장명서(Jang Myeongseo)의 무대까지 알기 쉽게 담았습니다.",
   "inLanguage": "ko",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-23",
+  "dateModified": "2027-01-02",
   "url": "https://jangmyeongseo.com/jeongga/",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -232,6 +232,8 @@ ul,ol{list-style:none}
 .hero{padding-top:clamp(56px,9vw,124px);padding-bottom:clamp(44px,6vw,80px)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .hero h1{margin-top:clamp(22px,3vw,34px);font-size:clamp(46px,8.4vw,104px);font-weight:700;line-height:.99;letter-spacing:-.055em}
+.hero h1 .h1-main{display:block}
+.hero h1 .h1-sub{display:block;margin-top:clamp(16px,1.9vw,24px);font-size:clamp(19px,2.1vw,25px);font-weight:500;line-height:1.42;letter-spacing:-.02em;color:var(--muted)}
 .hero .lede{margin-top:clamp(26px,3.6vw,40px);max-width:39em;font-size:clamp(18px,2.05vw,22px);line-height:1.78;letter-spacing:-.018em}
 
 /* table of contents */
@@ -264,6 +266,7 @@ ul,ol{list-style:none}
 .prose p:last-child{margin-bottom:0}
 .prose .lead{font-size:clamp(19px,2vw,21px);line-height:1.84;letter-spacing:-.02em;margin-bottom:1.35em}
 .prose strong{font-weight:600}
+.prose a{text-underline-offset:4px;text-decoration-thickness:1px}
 .sub-h{font-size:clamp(20px,2.3vw,24px);font-weight:700;line-height:1.38;letter-spacing:-.032em;margin:clamp(42px,5vw,60px) 0 14px}
 .sec-body > .sub-h:first-child{margin-top:0}
 .note{font-size:14px;line-height:1.72;color:var(--muted);letter-spacing:-.003em}
@@ -326,6 +329,11 @@ table.cmp td b{font-weight:600}
 .works .y{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--muted);padding-top:3px;line-height:1.6}
 .works .wt{font-size:16.5px;font-weight:600;letter-spacing:-.022em;line-height:1.45}
 .works .wc{margin-top:2px;font-size:14px;line-height:1.62;color:var(--muted);letter-spacing:-.003em}
+/* video embed */
+.video-embed{margin-top:22px}
+.video-frame{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;border:1px solid var(--line)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-embed figcaption{margin-top:12px;font-size:13.5px;line-height:1.68;color:var(--muted);letter-spacing:-.003em}
 /* artist CTA card */
 .cta-card{margin-top:44px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);background:var(--bg-soft);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .cta-photo{position:relative;overflow:hidden;background:#e7e4de}
@@ -397,7 +405,8 @@ table.cmp td b{font-weight:600}
 
   <section class="hero wrap" aria-labelledby="page-h1">
     <p class="eyebrow">JEONGGA GUIDE · 正歌</p>
-    <h1 id="page-h1">국악 정가(正歌)란 무엇인가</h1>
+    <h1 id="page-h1"><span class="h1-main">국악 정가 뜻과 판소리 차이</span>
+      <span class="h1-sub">가곡·가사·시조 정리</span></h1>
     <p class="lede"><strong>조선시대 왕실과 양반이 즐기던 한국의 고전 성악</strong>, 국악 정가는 가곡·가사·시조를 아우르는 말입니다.</p>
 
     <nav class="toc" aria-label="이 가이드의 차례">
@@ -483,6 +492,7 @@ table.cmp td b{font-weight:600}
           </table>
         </div>
         <p class="tbl-note">정가는 범패(불교 의식 음악), 판소리와 함께 한국 전통 성악의 큰 줄기예요. 오늘날에는 ‘정가’라는 이름 아래 가곡·가사·시조 세 갈래를 함께 부릅니다. 정가는 궁중 연향과 사대부·양반의 풍류방, 조선 후기 중인 가객이 이어 왔고, 판소리는 창과 아니리를 번갈아 가며 고수의 북장단에 맞춰, 민요는 여럿이 메기고 받으며 함께 즐깁니다.</p>
+        <p>정가는 오늘날 국립국악중학교·국립국악고등학교와 서울대학교 음악대학 국악과 입시의 전공 실기 과목이기도 해요. 학교별 모집 인원과 지정곡, 전형 일정은 <a href="/admission/">국악중·국악고·서울대 정가 입시 가이드</a>에서 확인할 수 있어요.</p>
       </div>
     </div>
   </section>
@@ -579,6 +589,14 @@ table.cmp td b{font-weight:600}
           <li><span class="y">2025</span><div><p class="wt">서울시국악관현악단 창단 60주년 《헤리티지》</p><p class="wc">협연</p></div></li>
           <li><span class="y">2023</span><div><p class="wt">《대한민국국악관현악축제》 전주시립국악단 협연</p><p class="wc">협연</p></div></li>
         </ul>
+
+        <h3 class="sub-h">정가, 영상으로 바로 듣기</h3>
+        <figure class="video-embed">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/HI1VF--XRMI" title="장명서의 정가세계 ON, GO! 공연 실황 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <figcaption>2025년 국립국악원 우면당에서 열린 단독 공연 《장명서의 정가세계 ON, GO!》 공연 실황 영상이에요.</figcaption>
+        </figure>
 
         <aside class="cta-card" aria-labelledby="cta-h">
           <div class="cta-photo">
